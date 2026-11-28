@@ -754,7 +754,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v8.2";
+const VQVER="Victoria Quest v8.4";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -789,6 +789,7 @@ function home(){
   ${showD()===0?`<div class="card showday"><h3>🎭 오늘은 라푼젤 발표회 날!</h3><p>떨리면 선생님께 “너무 떨려요.” 하고 말하고, 숨을 크게 세 번 쉬어요. 끝나면 친구들에게 “멋졌어!” 하고 칭찬해 줘요 💗</p></div>`:""}
   ${courseHTML()}
   ${pmCard()}
+  ${bookCard()}
   ${studyCard()}
   ${realHTML()}
   <details class="more"><summary>➕ 더 하고 싶으면 · 과목 전체 · 요리</summary><p class="muted">코스 밖 퀘스트는 1개마다 💎+1 (하루 3개까지)</p><div class="tiles">${T.map(([k,n,w,c,ic])=>{const[s,txt]=status(k);return `<button class="tile" type="button" data-t="${k}"><span class="ic" style="background:var(${c});${k==="hz"||k==="hist"?"font-family:var(--han)":""}">${ic}</span><h3>${n}</h3><span class="when">${w}</span><span class="chip ${s}">${txt}</span>${s==="go"&&k!=="cook"?`<span class="heart" aria-label="새 퀘스트">♥</span>`:""}</button>`}).join("")}</div></details>
@@ -804,7 +805,7 @@ function home(){
   app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>({cook:cookStart,hist,hz,en,mem,ko,ma,sci,so:soc})[b.dataset.t]());app.querySelectorAll(".crow").forEach(b=>b.onclick=()=>slotGo(b.dataset.c));bindGoal();bindReal();if($("#pmgo"))$("#pmgo").onclick=pmView;bindStudy();pmEvents();setTimeout(momDaily,1200);setTimeout(()=>momStatus(),3000);
   updBadge();
   $("#gem").onclick=gemRoom;$("#petgo").onclick=houseView;$("#wrgo").onclick=wrongReview;$("#wkgo").onclick=weekView;
-  $("#rulesb").onclick=showRules;
+  $("#rulesb").onclick=showRules;if($("#bookgo"))$("#bookgo").onclick=bookView;
   if(!S.rulesSeen&&!document.querySelector(".pop-ov"))showRules();
   if($("#rep"))$("#rep").onclick=sendReport;if($("#req"))$("#req").onclick=reqView;
   if($("#badgeOn"))$("#badgeOn").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}updBadge();home()};
@@ -2246,10 +2247,11 @@ function townAction(k){if(k==="home"){H3MODE="house";return houseView()}if(k==="
 function bindTown(B,cam,cv,st){const ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.07);B.vic.name="vic";const W={path:[],cb:null};H3.walk=W;
   const bub=document.createElement("div");bub.className="vbub";st.appendChild(bub);let until=0;const say=(t,ms=2600)=>{bub.textContent=t;until=performance.now()+ms;vqTalk(t)};voiceBtn(st);W.say=say;say("마을에 나왔어! 가고 싶은 곳을 눌러 봐 👆",4500);
   const labels={};Object.entries(TOWN).forEach(([k,v])=>{const d=document.createElement("button");d.type="button";d.className="tlabel";d.textContent=v.n;d.onclick=()=>go(k);st.appendChild(d);labels[k]=d});
-  const go=k=>{const d=TOWN[k].door;W.path=[new THREE.Vector3(d[0],.07,d[1])];W.cb=()=>{say(TOWN[k].n+" 도착!",1500);setTimeout(()=>townAction(k),600)};say(TOWN[k].n+"에 가자!",1800)};
+  const go=k=>{tm.hidden=true;const d=TOWN[k].door;W.path=[new THREE.Vector3(d[0],.07,d[1])];W.cb=()=>{say(TOWN[k].n+" 도착!",1500);setTimeout(()=>townAction(k),600)};say(TOWN[k].n+"에 가자!",1800)};
+  const tm=document.createElement("div");tm.className="vmenu";tm.hidden=true;st.appendChild(tm);H3.townMenu=()=>{if(!tm.hidden){tm.hidden=true;return}tm.innerHTML=`<b>📍 어디로 갈까?</b><div class="vgrid">${Object.entries(TOWN).map(([k,v])=>`<button type="button" data-tg="${k}">${v.n}</button>`).join("")}<button type="button" data-tg="x">닫기</button></div>`;tm.hidden=false;tm.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{if(b.dataset.tg==="x")return tm.hidden=true;go(b.dataset.tg)})};
   let tap=null;cv.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY,t:Date.now()}});
   cv.addEventListener("pointerup",e=>{if(!tap)return;const mv=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=Date.now()-tap.t;tap=null;if(mv>12||dt>500)return;const r=cv.getBoundingClientRect(),m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,cam);
-    for(const h of ray.intersectObjects(B.sc.children,true)){let o=h.object;while(o){if(o.name&&o.name.startsWith("b_"))return go(o.name.slice(2));if(o.name==="vic")return say("어디로 갈까? 건물을 눌러 봐!",2500);o=o.parent}}const p=new THREE.Vector3();if(ray.ray.intersectPlane(pl,p)&&Math.abs(p.x)<9&&Math.abs(p.z)<9){W.path=[p.setY(.07)];W.cb=null;say("산책 중~ 🎶",1500)}});
+    for(const h of ray.intersectObjects(B.sc.children,true)){let o=h.object;while(o){if(o.name&&o.name.startsWith("b_"))return go(o.name.slice(2));if(o.name==="vic"){say("어디로 갈까? 골라 줘!",2500);return H3.townMenu()}o=o.parent}}const p=new THREE.Vector3();if(ray.ray.intersectPlane(pl,p)&&Math.abs(p.x)<9&&Math.abs(p.z)<9){W.path=[p.setY(.07)];W.cb=null;say("산책 중~ 🎶",1500)}});
   const pv=new THREE.Vector3();
   return dt=>{pv.copy(B.vic.position);pv.y+=2.15;pv.project(cam);bub.style.transform=`translate(${Math.max(108,Math.min(st.clientWidth-108,(pv.x*.5+.5)*st.clientWidth))}px,${(-pv.y*.5+.5)*st.clientHeight}px) translate(-50%,-100%)`;bub.style.opacity=performance.now()<until?1:0;
     Object.entries(labels).forEach(([k,d])=>{const g=B.town[k];pv.set(g.position.x,k==="church"?6.6:3.2,g.position.z);pv.project(cam);d.style.transform=`translate(${(pv.x*.5+.5)*st.clientWidth}px,${(-pv.y*.5+.5)*st.clientHeight}px) translate(-50%,-100%)`});
@@ -2308,6 +2310,49 @@ function care3dDone(kind,a,msg,i,ps0){const K=H3&&H3.careK;toast(msg);if(!K)retu
   if(kind==="baby"&&ps0&&babyPose()[1]!==ps0){setTimeout(()=>{if(document.querySelector(".h3full")&&!document.querySelector(".pop-ov"))houseView()},3200);return}
   careChip(K[0],K[1],K[2])}
 
+/* 📚 독서 퀴즈 (v8.3) — 책 속 사실은 출판사 공식 소개·언론 서평에서 확인된 앞부분만 출제 (결말 비공개) */
+const BOOKS=[{id:"sege",t:"세계를 건너 너에게 갈게",a:"이꽃님",pub:"문학동네 · 2018 · 제8회 문학동네청소년문학상 대상",em:"💌",
+ st:[
+ {n:"1단계 · 책과 친해지기",d:"누가, 언제, 무엇을?",q:()=>[
+  mkQ("2016년의 은유가 곧 맞게 될 일은 무엇인가요?","아빠의 재혼",["먼 곳으로 이사","새 학교로 전학","할머니와 함께 살기"],"은유는 아빠의 재혼을 앞두고 있어요. 새엄마가 될 사람과는 아직 어색해요.",{hint:"아빠가 갑자기 알린 소식이 있었죠?"}),
+  mkQ("은유는 처음에 누구에게 편지를 쓰려고 했나요?","1년 뒤의 나",["돌아가신 엄마","새엄마가 될 사람","가장 친한 친구"],"아빠의 제안으로 ‘1년 뒤의 나’에게 편지를 썼어요.",{hint:"1년 뒤에 받아 보는 편지였어요."}),
+  mkQ("이 편지를 쓰자고 처음 제안한 사람은 누구인가요?","아빠",["새엄마가 될 사람","학교 선생님","1982년의 은유"],"아빠가 1년 뒤에 받아 볼 편지를 쓰자고 했어요."),
+  mkQ("은유의 편지는 실제로 누구에게 도착했나요?","1982년에 사는 또 다른 은유",["1년 뒤의 은유 자신","아빠의 옛 친구","엄마"],"편지는 34년을 거슬러 1982년의 은유에게 잘못 도착했어요."),
+  mkQ("편지를 주고받는 두 아이의 공통점은 무엇인가요?","이름이 ‘은유’로 같다",["생일이 같다","같은 학교에 다닌다","같은 집에 산다"],"두 아이 모두 이름이 은유예요. 그래서 목차에도 ‘이름 똑같은 언니에게’라는 편지가 있어요."),
+  mkQ("2016년의 은유가 1년을 사는 동안, 1982년의 은유는 몇 년을 살게 되나요?","20년",["1년","5년","34년"],"두 사람의 시간은 다르게 흘러요. 2016년 은유의 1년이 1982년 은유에게는 20년이에요.",{hint:"1982년부터 2002년까지예요."})]},
+ {n:"2단계 · 편지가 건너간 길",d:"오해 → 우정 → 약속",q:()=>[
+  mkQ("1982년의 은유는 처음 편지를 받고 무엇이라고 의심했나요?","간첩이 보낸 편지",["엄마가 보낸 편지","선생님이 낸 숙제","잘못 배달된 광고지"],"과거의 은유는 미래에서 온 편지를 간첩의 글이라고 의심했어요."),
+  mkQ("2016년의 은유는 처음 답장을 받고 어떻게 생각했나요?","누군가 장난으로 쓴 답장",["엄마가 쓴 답장","아빠가 몰래 쓴 답장","미래의 자신이 쓴 답장"],"현재의 은유는 누군가의 장난이라고 오해했어요."),
+  mkQ("두 은유의 오해가 풀리는 계기가 된 물건은 무엇인가요?","행운의 동전",["낡은 사진 한 장","잃어버린 일기장","편지 봉투의 우표"],"‘행운의 동전’을 계기로 서로를 믿고 고민을 나누게 돼요."),
+  mkQ("1982년의 은유가 집에서 자주 겪는 속상한 일은 무엇인가요?","공부 잘하는 언니와 비교당한다",["동생을 돌봐야 한다","부모님이 늘 늦게 오신다","친구가 한 명도 없다"],"과거의 은유는 공부 잘하는 언니와 자주 비교당해요."),
+  mkQ("두 은유는 서로를 돕기로 해요. 2016년의 은유가 해 줄 수 있는 일은 무엇인가요?","미래에 일어날 일을 알려 준다",["숙제를 대신 해 준다","선물을 택배로 보낸다","언니를 혼내 준다"],"현재의 은유는 미래의 정보를 알려 줄 수 있어요."),
+  mkQ("1982년의 은유는 2016년의 은유를 위해 무엇을 하기로 하나요?","은유의 부모님을 찾아 엄마의 비밀을 알아본다",["아빠의 재혼을 막는다","은유의 학교에 찾아간다","새엄마에게 편지를 쓴다"],"과거의 은유는 현재 은유의 부모를 찾아 엄마의 비밀을 밝히려 해요."),
+  mkQ("두 사람의 편지는 어느 해까지 이어지나요?","2002년 (2016년 은유가 태어난 해)",["1990년","2000년","2017년"],"편지는 2016년의 은유가 태어난 2002년까지 이어져요.",{hint:"현재 은유가 태어난 해예요."})]},
+ {n:"3단계 · 사실일까, 생각일까?",d:"책에 나온 것과 내 짐작 구별하기",q:()=>[
+  mkQ("다음 중 <b>책에 나온 사실</b>은 무엇인가요?","2016년의 은유는 자신을 낳아 준 엄마에 대해 아는 것이 없다",["아빠는 은유를 사랑하지 않는다","새엄마는 나쁜 사람이다","은유는 아빠보다 엄마를 더 좋아한다"],"엄마에 대해 모른다는 것은 책에 나온 사실이에요. 나머지는 책에 나오지 않은 짐작이에요."),
+  mkQ("다음 중 <b>근거 없는 짐작</b>은 무엇인가요?","새엄마가 될 사람은 은유를 싫어할 것이다",["은유는 아빠의 재혼을 앞두고 있다","은유의 편지는 1982년에 도착했다","두 아이의 이름은 같다"],"새엄마가 은유를 싫어한다는 말은 책에 근거가 없어요. 짐작은 ‘~일 것 같다’로 말해야 해요."),
+  mkQ("‘은유가 새엄마가 될 사람과 어색한 것은 아직 서로를 잘 모르기 때문일 것이다.’ 이 문장은 무엇인가요?","책 내용을 바탕으로 한 나의 해석",["책에 그대로 나온 사실","작가가 쓴 머리말","책과 관계없는 말"],"‘어색하다’는 사실에서 출발해 까닭을 짐작한 것이 해석이에요. 해석은 근거와 함께 말해요."),
+  mkQ("친구가 ‘아빠는 은유에게 엄마 이야기를 숨기니까 나빠.’라고 했어요. 가장 좋은 질문은?","아빠가 말하지 않은 데에는 어떤 까닭이 있을까?",["너는 왜 그렇게 생각해? 틀렸어.","아빠는 원래 나빠.","그건 중요하지 않아."],"판단하기 전에 ‘왜 그랬을까?’ 하고 물으면 인물의 마음을 더 깊이 이해할 수 있어요.")]},
+ {n:"4단계 · 나의 생각 편지",d:"쓰면 엄마에게 전해져요",w:[
+  ["✉️ 1년 뒤의 나에게","은유처럼 ‘1년 뒤의 나’에게 편지를 써요. ① 지금 나의 고민 ② 1년 뒤 바라는 나의 모습 ③ 응원 한마디를 넣어요.","1년 뒤의 나에게. 요즘 나는 중학교에 가는 게 조금 떨려. 1년 뒤에는 새 친구들과 즐겁게 지내고 있으면 좋겠어. 지금처럼 용기 내는 너를 응원해!"],
+  ["❓ 1982년의 은유에게 묻고 싶은 것","내가 2016년의 은유라면, 1982년의 은유에게 무엇을 묻고 싶나요? 그 까닭도 써요.","나는 ‘언니와 비교당할 때 어떻게 마음을 달랬어?’ 하고 묻고 싶어요. 왜냐하면 나도 비교당하면 속상하기 때문이에요."],
+  ["💬 진짜 가족을 만드는 것은?","가족을 가족으로 만드는 것은 무엇일까요? (같은 피? 함께 보낸 시간? 서로를 아끼는 마음?) ‘나는 ~라고 생각해요. 왜냐하면 ~. 예를 들어 ~.’로 써요.","나는 서로를 아끼는 마음이 가족을 만든다고 생각해요. 왜냐하면 마음이 있어야 서로를 돕기 때문이에요. 예를 들어 엄마는 내가 아플 때 밤새 곁에 있어 줘요."]]}]}];
+function bookInit(id){S.book=S.book||{};S.book[id]=S.book[id]||{done:{},w:{}};return S.book[id]}
+function bookCard(){const B=BOOKS[0],R=bookInit(B.id),n=Object.keys(R.done).length;return `<button class="card petlink" id="bookgo" type="button"><span class="petem">📚</span><div><h3>독서 퀴즈 · ${B.t}</h3><p class="muted">${n>=B.st.length?"🏅 4단계 모두 완주!":`${n} / ${B.st.length}단계 · 단계마다 💎 보석`}</p></div></button>`}
+function bookView(){const B=BOOKS[0],R=bookInit(B.id);
+  app.innerHTML=hdr("📚 독서 퀴즈")+`<div class="card"><div class="row"><h3>${B.em} ${B.t}</h3></div><p class="muted">${B.a} 지음 · ${B.pub}</p><p>시간을 건너 편지를 주고받는 두 ‘은유’ 이야기예요. 한 단계씩 풀어 봐요! 문제는 이야기 앞부분에서만 나와요. 결말은 책에서 직접 확인해요 😉</p></div>`+
+   B.st.map((S1,k)=>{const open=k===0||R.done[k-1],dn=R.done[k];return `<button class="card petlink" type="button" data-bk="${k}" ${open?"":"disabled"}><span class="petem">${dn?"🏅":open?["📖","✉️","🔍","✏️"][k]:"🔒"}</span><div><h3>${S1.n}</h3><p class="muted">${dn?"완료! 다시 풀 수 있어요":open?S1.d:"앞 단계를 먼저 끝내요"}</p></div></button>`}).join("");
+  bindBack();app.querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>bookRun(+b.dataset.bk))}
+function bookRun(k){const B=BOOKS[0],R=bookInit(B.id),S1=B.st[k];if(S1.w)return bookWrite(k);
+  quiz({title:`📚 ${S1.n}`,qs:shuffle(S1.q()),missKey:"book_"+B.id+k,onPass:()=>{if(!R.done[k]){R.done[k]=today();S.gems=(S.gems||0)+2;setTimeout(()=>toast(`🏅 ${S1.n} 완료! 💎+2`),400);try{confetti()}catch(e){}}save()},after:bookView,afterLabel:"독서 퀴즈로 돌아가기"})}
+function bookWrite(k){const B=BOOKS[0],R=bookInit(B.id),S1=B.st[k];
+  app.innerHTML=hdr("✏️ 나의 생각 편지")+S1.w.map(([t,p,ex],j)=>`<div class="card"><h3>${t}</h3><p>${p}</p><details><summary class="muted">✏️ 예시 보기</summary><div class="kexample"><p>${ex}</p></div></details><textarea id="bw${j}" class="kwrite" rows="4" maxlength="500" placeholder="여기에 써요">${esc(R.w[j]||"")}</textarea></div>`).join("")+`<button class="big" id="bwsave" type="button">💌 다 썼어요! 저장하고 엄마에게 보내기</button><p class="muted" style="text-align:center">한 편에 두 문장 이상 써야 저장돼요.</p>`;
+  bindBack();$("#back").onclick=bookView;
+  $("#bwsave").onclick=()=>{const T=S1.w.map((_,j)=>$("#bw"+j).value.trim());const bad=T.findIndex(x=>x.split(/[.!?。…]+/).filter(z=>z.trim().length>1).length<2);if(bad>=0)return toast(`‘${S1.w[bad][0]}’을 두 문장 이상 써 볼까요?`);
+    T.forEach((x,j)=>R.w[j]=x);const first=!R.done[k];if(first){R.done[k]=today();S.gems=(S.gems||0)+3}save();
+    try{momPost("📚 독서 생각 편지 · "+B.t,S1.w.map(([t],j)=>`${t}\n${T[j]}`).join("\n\n"))}catch(e){}
+    try{confetti()}catch(e){}popup(`<div class="bigem">💌</div><h2>생각 편지 완성!</h2><p>${first?"💎+3 · ":""}엄마에게도 보냈어요. 은유처럼 마음을 글로 전했네요!</p>`);bookView()}}
+
 function houseView(){hInit();const TM=H3MODE==="town";S.pets.forEach(petDecay);save();const h=careHearts(),b=S.baby;
   const RM=H3MODE==="room",title=TM?"🗺️ 빅토리아 마을":RM?"👑 "+VR_LIST.find(x=>x[0]===(vroomInit().r||"bed"))[1].slice(3):"🏠 빅토리아 하우스",bed=RM&&(vroomInit().r||"bed")==="bed";
   const sheet=(RM?((vroomInit().r||"bed")==="bed"&&souvInit().length?`<button class="card petlink" id="spopen" type="button"><span class="petem">🧸</span><div><h3>내 인형·소품 ${souvInit().length}개 놓기</h3><p class="muted">손으로 끌어서 침대·책상·바닥 어디든 놓아요${souvInit().filter(id=>!souvPosInit()[id]).length?` · 선반에 ${souvInit().filter(id=>!souvPosInit()[id]).length}개`:""}</p></div></button>`:"")+vroomCard():"")+
@@ -2317,7 +2362,7 @@ function houseView(){hInit();const TM=H3MODE==="town";S.pets.forEach(petDecay);s
   app.innerHTML=`<div class="h3full">${house3D()}
    <div class="h3top"><button class="h3b" id="back" type="button">← 홈</button><b>${title}</b><span class="h3st">💎 ${S.gems||0} · 💖 ${h}</span></div>
    ${RM?`<div class="h3rooms">${vrTabs()}</div>`:""}
-   <div class="h3acts">${[["baby",b?babyLooks():"👶","아기"],["pets","🐾","펫"],["decor","🛋️","꾸미기"],["market","🛒","시장"],["friend","🤝","친구"]].map(([k,e,t])=>`<button type="button" data-pt="${k}"><span>${e}</span><small>${t}</small></button>`).join("")}${bed&&souvInit().length?`<button type="button" id="spopen2"><span>🧸</span><small>인형</small></button>`:""}<button type="button" id="h3list"><span>📋</span><small>목록</small></button></div>
+   <div class="h3acts">${[["baby",b?babyLooks():"👶","아기"],["pets","🐾","펫"],["decor","🛋️","꾸미기"],["market","🛒","시장"],["friend","🤝","친구"]].map(([k,e,t])=>`<button type="button" data-pt="${k}"><span>${e}</span><small>${t}</small></button>`).join("")}${bed&&souvInit().length?`<button type="button" id="spopen2"><span>🧸</span><small>인형</small></button>`:""}${TM?`<button type="button" id="h3places"><span>📍</span><small>갈 곳</small></button>`:""}<button type="button" id="h3list"><span>📋</span><small>목록</small></button></div>
    <div class="h3view"><button type="button" id="h3near" class="${(window.H3VIEW||"near")==="near"?"on":""}">🔍<small>가까이</small></button><button type="button" id="h3far" class="${window.H3VIEW==="far"?"on":""}">🏡<small>전체</small></button></div>
    <div class="h3modes"><button class="${H3MODE==="house"?"on":""}" id="tohome" type="button">🏠<small>집</small></button><button class="${RM?"on":""}" id="toroom" type="button">👑<small>내 방</small></button><button class="${TM?"on":""}" id="totown" type="button">🗺️<small>마을</small></button></div>
    <div class="h3chip" id="h3chip" hidden></div>
@@ -2325,7 +2370,7 @@ function houseView(){hInit();const TM=H3MODE==="town";S.pets.forEach(petDecay);s
   document.body.classList.add("h3on");
   bindBack();$("#back").onclick=()=>{document.body.classList.remove("h3on");home()};bindHTabs();bind3D();if(H3MODE==="house"){const fb=app.querySelector(".h3acts [data-pt=baby]"),fp=app.querySelector(".h3acts [data-pt=pets]");if(fb&&S.baby)fb.onclick=()=>{if(H3&&H3.B&&H3.B.baby)careChip("baby",0,H3.B.baby);else babyView()};if(fp&&S.pets.length)fp.onclick=()=>{if(H3&&H3.B&&H3.B.pets[0]){const k=((window.PETCYC||0)%H3.B.pets.length);window.PETCYC=k+1;const m=H3.B.pets[k];careChip("pet",+m.name.slice(4),m)}else petHome()}}$("#tohome").onclick=()=>{H3MODE="house";houseView()};$("#toroom").onclick=()=>{H3MODE="room";houseView()};if(RM)bindVroom();
   const sp=()=>souvPlace();if($("#spopen"))$("#spopen").onclick=sp;if($("#spopen2"))$("#spopen2").onclick=sp;$("#totown").onclick=()=>{H3MODE="town";houseView()};app.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>({baby:babyView,pets:petHome})[x.dataset.go]());
-  const sh=$("#h3sheet");$("#h3list").onclick=()=>{sh.hidden=!sh.hidden};$("#h3close").onclick=()=>sh.hidden=true;
+  if($("#h3places"))$("#h3places").onclick=()=>{if(H3&&H3.townMenu)H3.townMenu()};const sh=$("#h3sheet");$("#h3list").onclick=()=>{sh.hidden=!sh.hidden};$("#h3close").onclick=()=>sh.hidden=true;
   let gy=null;$("#h3grab").addEventListener("touchstart",e=>{gy=e.touches[0].clientY},{passive:true});$("#h3grab").addEventListener("touchend",e=>{if(gy!==null&&e.changedTouches[0].clientY-gy>40)sh.hidden=true;gy=null});
   $("#h3near").onclick=()=>{window.H3VIEW="near";if(H3&&H3.view)H3.view("near");$("#h3near").classList.add("on");$("#h3far").classList.remove("on")};$("#h3far").onclick=()=>{window.H3VIEW="far";if(H3&&H3.view)H3.view("far");$("#h3far").classList.add("on");$("#h3near").classList.remove("on")};
   window.scrollTo(0,0)}
