@@ -758,7 +758,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v9.1";
+const VQVER="Victoria Quest v9.2";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1863,7 +1863,7 @@ function buildHouse(){const H=S.house,sc=new THREE.Scene(),R=2;// 방 하나 4�
     if(id==="crib"){x=-2.7;z=-3.3}if(id==="sofa"){x=-2.2;z=.75}if(id==="shelf"){x=-3.6;z=3.2;m.rotation.y=Math.PI/2}if(id==="piano"){x=-3.45;z=1.5;m.rotation.y=Math.PI/2}if(id==="rug"){x=-2;z=2.2}if(id==="mat"){x=-1.8;z=-1.6}if(id==="rocker"){x=-3.4;z=-1.2;m.rotation.y=Math.PI/2.5}if(id==="mobile"){x=-3.4;z=-3.45}if(id==="toybox"){x=-.8;z=-3.5}
     m.position.set(x,.07,z);sc.add(m)});
   // 빅토리아
-  const vic=vicMesh(vicCfg());vic.position.set(-1.7,.07,2.5);vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=chibi(vicCfg());vic.position.set(-1.7,.07,2.5);vic.scale.setScalar(1.1);sc.add(vic);
   // 아기
   let baby=null;if(S.baby){baby=babyMesh(H);sc.add(baby)}
   // 펫
@@ -2171,7 +2171,7 @@ function buildRoom(){const V=vroomInit(),T=VROOM_T[V.t]||VROOM_T.royal,sc=new TH
   const LC=T.lights;for(let i=0;i<26;i++){const onB=i<13,x=onB?-3.4+i*.55:-L+.12,z=onB?-L+.12:-3.4+(i-13)*.55,y=3.18-Math.abs(Math.sin(i*1.3))*.12;const b=msh(new THREE.SphereGeometry(.05,10,8),mat(LC[i%3],{emissive:LC[i%3],emissiveIntensity:.9}));b.position.set(x,y,z);b.castShadow=false;b.name="fl";sc.add(b)}
   [[-2,-3.2],[-3.2,1.5]].forEach(([x,z])=>{const p=new THREE.PointLight("#FFE7B8",.18,4);p.position.set(x,3,z);sc.add(p)});
   // 빅토리아 · 펫
-  const vic=vicMesh(vicCfg());if(V.enter){vic.position.set(2.75,.07,2.35)}else if(R==="bed")vic.position.set(.4,.07,.9);else vic.position.set(.6,.07,1.7);V.enter=0;vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=chibi(vicCfg());if(V.enter){vic.position.set(2.75,.07,2.35)}else if(R==="bed")vic.position.set(.4,.07,.9);else vic.position.set(.6,.07,1.7);V.enter=0;vic.scale.setScalar(1.1);sc.add(vic);
   const pets=[];S.pets.filter(p=>!REPTILE.includes(p.k)&&(R==="bed"||R==="play")).slice(0,2).forEach((p,i)=>{const m=petModel(p.k);m.position.set(-.2+i*1.1,.08,1.9);m.rotation.y=-.4;m.scale.setScalar(1.2);sc.add(m);pets.push(m)});
   return{sc,vic,baby:null,pets,clouds:[],mbx,R,nx,box:EX.box,act:EX.act}}
 function bindRoom(B,cam,cv,st){const ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.07);B.vic.name="vic";const W={path:[],cb:null};H3.walk=W;
@@ -2228,7 +2228,7 @@ function buildTown(){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight
   [[-8,-8],[8,-8],[-8,8],[8,8],[-8,0],[8,4],[-3,-8],[3,8]].forEach(([x,z],i)=>sc.add(at(grp(at(cyl(.14,.18,1,"#B5814A",10),0,.5,0),at(sph(.7,i%2?"#7ED36A":"#93DE7F"),0,1.35,0)),x,-.2,z)));
   for(let i=0;i<40;i++){const x=(Math.random()-.5)*17,z=(Math.random()-.5)*17;if(Math.abs(x)<1.4||Math.abs(z-1.2)<1.4)continue;sc.add(at(sph(.08,["#FF7AB0","#FFC93C","#FFFFFF","#B78CFF"][i%4]),x,-.15,z))}
   const clouds=[];for(let i=0;i<4;i++){const c=grp(sph(.8,"#FFFFFF"),at(sph(.6,"#FFFFFF"),.8,-.1,0));c.position.set(-12+i*7,8,-10+i*3);sc.add(c);clouds.push(c)}
-  const vic=vicMesh(vicCfg());vic.position.set(-3.6,.07,3.6);vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=chibi(vicCfg());vic.position.set(-3.6,.07,3.6);vic.scale.setScalar(1.1);sc.add(vic);
   const mbx=new THREE.Group();return{sc,vic,baby:null,pets:[],clouds,mbx,town:B}}
 const VERSES=[["요한복음 3:16", "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라"], ["시편 23:1", "여호와는 나의 목자시니 내가 부족함이 없으리로다"], ["빌립보서 4:13", "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라"], ["고린도후서 4:16", "그러므로 우리가 낙심하지 아니하노니 겉 사람은 후패하나 우리의 속은 날로 새롭도다"], ["데살로니가전서 5:16-18", "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라"], ["잠언 3:5", "너는 마음을 다하여 여호와를 의뢰하고 네 명철을 의지하지 말라"], ["여호수아 1:9", "내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라"], ["마태복음 5:14", "너희는 세상의 빛이라 산 위에 있는 동네가 숨기우지 못할 것이요"], ["고린도전서 13:4", "사랑은 오래 참고 사랑은 온유하며 투기하는 자가 되지 아니하며 사랑은 자랑하지 아니하며 교만하지 아니하며"], ["시편 119:105", "주의 말씀은 내 발에 등이요 내 길에 빛이니이다"], ["이사야 41:10", "두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와주리라 참으로 나의 의로운 오른손으로 너를 붙들리라"], ["마태복음 6:33", "너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"], ["시편 139:14", "내가 주께 감사하옴은 나를 지으심이 신묘막측하심이라 주의 행사가 기이함을 내 영혼이 잘 아나이다"], ["잠언 22:6", "마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라"], ["요한일서 4:19", "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라"], ["창세기 1:1", "태초에 하나님이 천지를 창조하시니라"], ["시편 8:3", "주의 손가락으로 만드신 주의 하늘과 주의 베풀어 두신 달과 별들을 내가 보오니"], ["시편 19:1", "하늘이 하나님의 영광을 선포하고 궁창이 그 손으로 하신 일을 나타내는도다"]];
 function verseToday(){const d=new Date(),k=Math.floor(d.getTime()/864e5);return VERSES[k%VERSES.length]}
@@ -2260,8 +2260,8 @@ function mkInit(){const V=vroomInit();V.mk=V.mk||{lip:"",blush:"",shadow:"",glit
 let MK3=null;
 function mk3D(){const box=$("#mk3d");if(!box)return;const cv=box.querySelector("canvas"),fb=()=>{try{box.innerHTML=mkFaceSVG((S.vroom&&S.vroom.mk)||{})}catch(e){}};
   loadGLB("mari.glb").then(()=>{if(!cv.isConnected)return;let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fb()}r.setPixelRatio(1);r.setSize(640,640,false);r.outputEncoding=THREE.sRGBEncoding;
-    const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xe0d0f0,1));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(1,2,4);sc.add(dl);
-    const v=vicMesh(vicCfg());sc.add(v);const cam=new THREE.PerspectiveCamera(24,1,.05,20);cam.position.set(0,1.17,1.02);cam.lookAt(0,1.16,0);
+    const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xe0d0f0,.7));const dl=new THREE.DirectionalLight(0xffffff,.45);dl.position.set(1,2,4);sc.add(dl);
+    const v=chibi(vicCfg());sc.add(v);const cam=new THREE.PerspectiveCamera(24,1,.05,20);cam.position.set(0,1.4,3.4);cam.lookAt(0,1.38,0);
     const t0=performance.now();const loop=()=>{if(!cv.isConnected){r.dispose();return}const t=(performance.now()-t0)/1000;v.rotation.y=Math.sin(t*.7)*.28;if(v.userData.tick)v.userData.tick(t);r.render(sc,cam);requestAnimationFrame(loop)};loop()}).catch(fb)}
 function mkFaceSVG(m){const u="u"+(mkFaceSVG.n=(mkFaceSVG.n||0)+1);const V=vroomInit(),dr=(VDRESS.find(d=>d[0]===(V.dress||"pink"))||[0,0,"#FF9EC4"])[2],H="#6B3E26",H2="#8E5A3A",lip=m.lip||"#F2A0AC",bl=m.blush||"#FFB0BE";
   const star=(x,y,r,c,d)=>`<path d="M${x} ${y-r} Q${x+r*.18} ${y-r*.18} ${x+r} ${y} Q${x+r*.18} ${y+r*.18} ${x} ${y+r} Q${x-r*.18} ${y+r*.18} ${x-r} ${y} Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></path>`;
@@ -2454,8 +2454,8 @@ function bind3D(){const st=$("#stage"),cv=$("#h3d");if(!st)return;if(H3){cancelA
     const up=e=>{pts.delete(e.pointerId);if(pts.size===0)sx=null;pd=0};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
     cv.addEventListener("wheel",e=>{e.preventDefault();DIST=Math.max(H3&&H3.fol?2.2:5,Math.min(H3MODE==="town"?50:34,DIST+e.deltaY*.01));place()},{passive:false});
     const t0=performance.now();let tl0=t0;H3={r,raf:0};H3.B=B;const NEAR={house:15,room:15,town:22},FAR={house:30,room:22,town:44};
-    H3.cam=cam;H3.tgt=tgt;H3.place=place;H3.view=v=>{H3.el=v==="near"?.18:.62;H3.fol=v==="near"?"vic":v==="mid"&&H3MODE!=="room"?"vic":null;DIST=v==="near"?3:v==="mid"?NEAR[H3MODE]:FAR[H3MODE];if(!H3.fol){tgt.set(0,.4,0)}place();const c=$("#h3chip");if(c)c.hidden=true};
-    H3.focus=(obj,label,go)=>{const isV=obj&&(obj===H3.B.vic||obj.name==="vic");H3.fol=isV?"vic":obj;const bb=obj&&obj.name==="baby";H3.el=isV?.18:bb?.5:.6;DIST=isV?3:bb?4.2:5.5;const c=$("#h3chip");if(c){c.innerHTML=`<b>${label}</b><button type="button" id="h3cgo">돌보기 ▶</button><button type="button" id="h3cx">✕</button>`;c.hidden=false;$("#h3cgo").onclick=go;$("#h3cx").onclick=()=>H3.view(window.H3VIEW||"mid")}};
+    H3.cam=cam;H3.tgt=tgt;H3.place=place;H3.view=v=>{H3.el=v==="near"?.2:.62;H3.fol=v==="near"?"vic":v==="mid"&&H3MODE!=="room"?"vic":null;DIST=v==="near"?5.6:v==="mid"?NEAR[H3MODE]:FAR[H3MODE];if(!H3.fol){tgt.set(0,.4,0)}place();const c=$("#h3chip");if(c)c.hidden=true};
+    H3.focus=(obj,label,go)=>{const isV=obj&&(obj===H3.B.vic||obj.name==="vic");H3.fol=isV?"vic":obj;const bb=obj&&obj.name==="baby";H3.el=isV?.2:bb?.5:.6;DIST=isV?5.6:bb?4.2:5.5;const c=$("#h3chip");if(c){c.innerHTML=`<b>${label}</b><button type="button" id="h3cgo">돌보기 ▶</button><button type="button" id="h3cx">✕</button>`;c.hidden=false;$("#h3cgo").onclick=go;$("#h3cx").onclick=()=>H3.view(window.H3VIEW||"mid")}};
     H3.view(window.H3VIEW||"mid");window.H3LAST=H3MODE;
     const rs=()=>{if(!H3||!document.body.contains(cv))return removeEventListener("resize",rs);const w=st.clientWidth,hh=st.clientHeight;r.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()};addEventListener("resize",rs);const walkStep=H3MODE==="town"?bindTown(B,cam,cv,st):H3MODE==="room"?bindRoom(B,cam,cv,st):bindWalk(B,cam,cv,st);const loop=()=>{if(!document.body.contains(cv)){r.dispose();H3=null;return}const now=performance.now(),t=(now-t0)/1000,dt=Math.min(.25,(now-tl0)/1000);tl0=now;
       const moving=walkStep(dt);if(H3&&H3.fx&&H3.fx.length)H3.fx=H3.fx.filter(f=>f(t,dt)!==false);if(H3&&H3.fol){const T=H3.fol==="vic"?B.vic.position:H3.fol.getWorldPosition?H3.fol.getWorldPosition(new THREE.Vector3()):H3.fol;const k=Math.min(1,dt*7);tgt.x+=(T.x-tgt.x)*k;tgt.z+=(T.z-tgt.z)*k;tgt.y+=((T.y||0)+(H3.fol==="vic"?1.12:.3)-tgt.y)*k;place()}B.vic.position.y=.07+Math.abs(Math.sin(t*(moving?9:2.2)))*(moving?.09:.05);if(!moving)B.vic.rotation.y=AZ*Math.PI/180+Math.sin(t*.6)*(H3&&H3.fol==="vic"?.06:.15);if(B.vic.userData.tick)B.vic.userData.tick(t);const mt=B.mbx.getObjectByName("mtop");if(mt)mt.rotation.y=H3&&H3.music?t*3:0;
