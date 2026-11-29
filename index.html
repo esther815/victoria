@@ -758,7 +758,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v8.9";
+const VQVER="Victoria Quest v9.0";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1991,11 +1991,22 @@ function mariRobe(img,col){const k=col+"|"+(img.src||img.width);if(MARI_TEX[k])r
   const C=new THREE.Color(col),R=C.r*255,G=C.g*255,Bc=C.b*255;
   for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=(r+g+b)/765;if(mx<150&&mx-mn<40){const f=.88+L*1.6;p[i]=Math.min(255,R*f);p[i+1]=Math.min(255,G*f);p[i+2]=Math.min(255,Bc*f)}}
   x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.flipY=false;t.encoding=THREE.sRGBEncoding;MARI_TEX[k]=t;return t}
+/* Mari 얼굴 텍스처(1024): 얼굴이 90° 누워 있음 — 위=+x, 턱=-x. 실제 눈 위치(렌더로 확인) (178,742)/(178,838), 눈썹 x≈205, 입 (100,790) */
+const MFACE={lid:[[195,742],[195,838]],mouth:[100,790],cheek:[[122,690],[122,884]]};
+function mariBody(img,c){const k="body|"+[c.lip,c.blush,c.shadow,c.glitter?1:0].join("|");if(MARI_TEX[k])return MARI_TEX[k];const W=img.width,sc=W/1024,cv=document.createElement("canvas");cv.width=W;cv.height=img.height;const x=cv.getContext("2d");x.drawImage(img,0,0);x.scale(sc,sc);
+  const skin="#FFD3C2",soft=(cx,cy,rx,ry,col,a)=>{x.save();x.translate(cx,cy);x.scale(rx,ry);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()};
+  if(c.shadow)MFACE.lid.forEach(([ex,ey])=>{soft(ex+2,ey,12,34,c.shadow,1);soft(ex+1,ey,8,28,c.shadow,1);soft(ex,ey,5,22,c.shadow,.9)});
+  MFACE.cheek.forEach(([bx,by])=>soft(bx,by,20,26,c.blush||"#FF9EB8",c.blush?.75:.45));
+  const [mx,my]=MFACE.mouth;soft(mx,my,14,34,skin,1);soft(mx,my,10,28,skin,1);
+  x.save();x.lineCap="round";x.strokeStyle=c.lip||"#D9677F";x.lineWidth=c.lip?7:5;x.beginPath();x.moveTo(mx+12,my-20);x.quadraticCurveTo(mx-16,my,mx+12,my+20);x.stroke();
+  if(c.lip){x.globalAlpha=.75;x.fillStyle=c.lip;x.beginPath();x.moveTo(mx+12,my-20);x.quadraticCurveTo(mx-20,my,mx+12,my+20);x.quadraticCurveTo(mx-6,my,mx+12,my-20);x.fill()}x.restore();
+  if(c.glitter){x.fillStyle="#FFFFFF";for(let i=0;i<46;i++){const e=MFACE.lid[i%2],a=Math.random()*7,r=8+Math.random()*24;x.globalAlpha=.6+Math.random()*.4;x.beginPath();x.arc(e[0]-2+Math.cos(a)*r*.3,e[1]+Math.sin(a)*r,1.5+Math.random()*2,0,7);x.fill()}}
+  const t=new THREE.CanvasTexture(cv);t.flipY=false;t.encoding=THREE.sRGBEncoding;MARI_TEX[k]=t;return t}
 function vicMesh(cfg){const g=new THREE.Group();g.name="vic";const ph=chibi(cfg);g.add(ph);
   loadGLB("mari.glb").then(gl=>{try{const M=THREE.SkeletonUtils.clone(gl.scene);
     M.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];const nm=ms.map(m=>{m=m.clone();m.side=THREE.DoubleSide;if(m.metalness!==undefined){m.metalness=0;m.roughness=Math.max(.55,m.roughness||.6)}
       if(m.map&&(/robe/i.test(m.map.name||"")||m.name==="Material.031")&&m.map.image)m.map=mariRobe(m.map.image,cfg.dress);
-      if(/^body$/i.test(m.name)){m.emissive=new THREE.Color("#FFE6DA");m.emissiveMap=m.map;m.emissiveIntensity=.22}
+      if(/^body$/i.test(m.name)){if(m.map&&m.map.image)m.map=mariBody(m.map.image,cfg);m.emissive=new THREE.Color("#FFE6DA");m.emissiveMap=m.map;m.emissiveIntensity=.22}
       if(/hair/i.test(m.name)){m.emissive=new THREE.Color("#FFFFFF");m.emissiveMap=m.map;m.emissiveIntensity=.5}
       return m});o.material=Array.isArray(o.material)?nm:nm[0]});
     const bb=new THREE.Box3().setFromObject(M),hh=bb.max.y-bb.min.y||2.13;M.scale.setScalar(1.32/hh);
@@ -2246,6 +2257,12 @@ function vrDressMenu(menu){const V=vroomInit(),cur=V.dress||"pink";const sec=(t,
 /* 화장 */
 const MK={lip:[["","안 바르기","#C2456E"],["#FF6FA5","핑크","#FF6FA5"],["#FF7A5C","코랄","#FF7A5C"],["#E8455A","체리","#E8455A"],["#D98C7A","누드","#D98C7A"]],blush:[["","기본","#FF9EB8"],["#FFB38A","복숭아","#FFB38A"],["#FF6F91","장미","#FF6F91"],["#E7A3FF","라벤더","#E7A3FF"]],shadow:[["","안 하기","#FFFFFF"],["#C9A0FF","보라","#C9A0FF"],["#9FD3FF","하늘","#9FD3FF"],["#FFD54A","골드","#FFD54A"],["#FFB3C8","핑크","#FFB3C8"]]};
 function mkInit(){const V=vroomInit();V.mk=V.mk||{lip:"",blush:"",shadow:"",glitter:false};return V.mk}
+let MK3=null;
+function mk3D(){const box=$("#mk3d");if(!box)return;const cv=box.querySelector("canvas"),fb=()=>{try{box.innerHTML=mkFaceSVG((S.vroom&&S.vroom.mk)||{})}catch(e){}};
+  loadGLB("mari.glb").then(()=>{if(!cv.isConnected)return;let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fb()}r.setPixelRatio(1);r.setSize(640,640,false);r.outputEncoding=THREE.sRGBEncoding;
+    const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xe0d0f0,1));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(1,2,4);sc.add(dl);
+    const v=vicMesh(vicCfg());sc.add(v);const cam=new THREE.PerspectiveCamera(24,1,.05,20);cam.position.set(0,1.17,1.02);cam.lookAt(0,1.16,0);
+    const t0=performance.now();const loop=()=>{if(!cv.isConnected){r.dispose();return}const t=(performance.now()-t0)/1000;v.rotation.y=Math.sin(t*.7)*.28;if(v.userData.tick)v.userData.tick(t);r.render(sc,cam);requestAnimationFrame(loop)};loop()}).catch(fb)}
 function mkFaceSVG(m){const u="u"+(mkFaceSVG.n=(mkFaceSVG.n||0)+1);const V=vroomInit(),dr=(VDRESS.find(d=>d[0]===(V.dress||"pink"))||[0,0,"#FF9EC4"])[2],H="#6B3E26",H2="#8E5A3A",lip=m.lip||"#F2A0AC",bl=m.blush||"#FFB0BE";
   const star=(x,y,r,c,d)=>`<path d="M${x} ${y-r} Q${x+r*.18} ${y-r*.18} ${x+r} ${y} Q${x+r*.18} ${y+r*.18} ${x} ${y+r} Q${x-r*.18} ${y+r*.18} ${x-r} ${y} Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></path>`;
   const eye=(x,s)=>`${m.shadow?`<path d="M${x-17} 112 Q${x-14} 92 ${x} 92 Q${x+14} 92 ${x+17} 112 Q${x} 100 ${x-17} 112Z" fill="url(#mkSh${u})"/>`:""}
@@ -2280,8 +2297,8 @@ function mkFaceSVG(m){const u="u"+(mkFaceSVG.n=(mkFaceSVG.n||0)+1);const V=vroom
    ${m.glitter?star(54,128,6,"#FFD54A",0)+star(148,126,5,"#FFFFFF",.4)+star(64,100,4,"#FFFFFF",.8)+star(138,98,4,"#FFD54A",1.1)+star(100,70,5,"#FFF3B0",.6)+star(116,160,3.5,"#FFFFFF",1.3):""}
   </svg>`}
 function makeupView(from){const m=mkInit();const row=(k,t)=>`<p class="vsec">${t}</p><div class="mkrow">${MK[k].map(([v,n,c])=>`<button type="button" class="mkb ${m[k]===v?"on":""}" data-k="${k}" data-v="${v}"><span style="background:${c}"></span>${n}</button>`).join("")}</div>`;
-  app.innerHTML=hdr(from==="town"?"💄 뷰티샵":"💄 화장대")+`<div class="card" style="text-align:center"><div class="mkface">${mkFaceSVG(m)}</div><p class="muted">고른 화장은 집과 마을의 Victoria에게 바로 보여요.</p></div><div class="card">${row("lip","💋 립스틱")}${row("blush","🌸 볼터치")}${row("shadow","✨ 아이섀도")}<p class="vsec">🌟 반짝이</p><div class="mkrow"><button type="button" class="mkb ${m.glitter?"on":""}" id="mkg"><span style="background:linear-gradient(135deg,#FFF,#FFD54A)"></span>${m.glitter?"반짝이 켬":"반짝이 끔"}</button><button type="button" class="mkb" id="mkx"><span style="background:#eee"></span>화장 지우기</button></div></div><div class="card"><p class="muted">💬 친구가 화장한 모습을 보면 이렇게 말해 봐요: “와, 오늘 정말 예쁘다! 그 색 잘 어울려.”</p><button class="big" id="mkdone" type="button">${from==="town"?"🗺️ 마을로 돌아가기":"👑 내 방으로 돌아가기"}</button></div>`;
-  bindBack();const back=()=>{H3MODE=from==="town"?"town":"room";houseView()};$("#back").onclick=back;$("#mkdone").onclick=()=>{toast("💄 예쁘게 꾸몄어요!");back()};
+  app.innerHTML=hdr(from==="town"?"💄 뷰티샵":"💄 화장대")+`<div class="card" style="text-align:center"><div class="mkface" id="mk3d"><canvas width="640" height="640" style="width:min(300px,78vw);height:min(300px,78vw);border-radius:50%;background:#F7F0FF"></canvas></div><p class="muted">고른 화장은 집과 마을의 Victoria에게 바로 보여요.</p></div><div class="card">${row("lip","💋 립스틱")}${row("blush","🌸 볼터치")}${row("shadow","✨ 아이섀도")}<p class="vsec">🌟 반짝이</p><div class="mkrow"><button type="button" class="mkb ${m.glitter?"on":""}" id="mkg"><span style="background:linear-gradient(135deg,#FFF,#FFD54A)"></span>${m.glitter?"반짝이 켬":"반짝이 끔"}</button><button type="button" class="mkb" id="mkx"><span style="background:#eee"></span>화장 지우기</button></div></div><div class="card"><p class="muted">💬 친구가 화장한 모습을 보면 이렇게 말해 봐요: “와, 오늘 정말 예쁘다! 그 색 잘 어울려.”</p><button class="big" id="mkdone" type="button">${from==="town"?"🗺️ 마을로 돌아가기":"👑 내 방으로 돌아가기"}</button></div>`;
+  mk3D();bindBack();const back=()=>{H3MODE=from==="town"?"town":"room";houseView()};$("#back").onclick=back;$("#mkdone").onclick=()=>{toast("💄 예쁘게 꾸몄어요!");back()};
   app.querySelectorAll(".mkb[data-k]").forEach(b=>b.onclick=()=>{m[b.dataset.k]=b.dataset.v;save();makeupView(from)});
   $("#mkg").onclick=()=>{m.glitter=!m.glitter;save();makeupView(from)};$("#mkx").onclick=()=>{Object.assign(m,{lip:"",blush:"",shadow:"",glitter:false});save();makeupView(from)}}
 /* 놀이터: 친구와 놀기 */
