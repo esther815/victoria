@@ -613,7 +613,7 @@ function missHit(q,ok){if(!q.miss||!S.miss)return;const e=S.miss[q.miss];if(!e)r
 const COMBO_REWARD={5:1,10:1,15:1,20:1};const COMBO_CHEER={3:["🎆 3연속 정답!","잘하고 있어, Victoria! 차근차근 생각한 덕분이야!"],5:["🎇 5연속! 대단해!","한자 박사가 되어 가고 있어! 이대로 쭉 가자!"],7:["🌟 7연속! 멈출 수 없어!","내일 시험장에서도 이렇게만 하면 돼!"],10:["👑 10연속! 한자 여왕!","정말 자랑스러워! 엄마도 깜짝 놀라겠다!"],15:["🏆 15연속! 전설의 Victoria!","끝까지 집중하는 힘, 최고야!"],20:["💎 20연속! 완벽 그 자체!","너는 해낼 줄 알았어! 합격이 보인다!"]};
 /* 잘하면 빅토리아 방 아이템 바로 선물·바로 적용 */
 function roomReward(why,pref){const V=vroomInit();V.dOwn=V.dOwn||[];const own=souvInit();
-  const dolls=SOUV.filter(x=>x[4]==="plush"&&!own.includes(x[0])).map(x=>({k:"s",x}));const pool=pref==="doll"&&dolls.length?dolls:[...SOUV.filter(x=>!own.includes(x[0])).map(x=>({k:"s",x})),...VDRESS.filter(d=>d[5]>0&&!V.dOwn.includes(d[0])).map(d=>({k:"d",x:d})),...Object.entries(VROOM_T).filter(([k,t])=>t.p>0&&!V.own.includes(k)).map(([k,t])=>({k:"t",x:[k,t]}))];
+  const dolls=SOUV.filter(x=>x[4]==="plush"&&!own.includes(x[0])).map(x=>({k:"s",x}));const pool=pref==="doll"&&dolls.length?dolls:[...SOUV.filter(x=>!own.includes(x[0])).map(x=>({k:"s",x})),...Object.entries(VROOM_T).filter(([k,t])=>t.p>0&&!V.own.includes(k)).map(([k,t])=>({k:"t",x:[k,t]}))];
   if(!pool.length)return false;const g=pool[Math.floor(Math.random()*pool.length)];let em,nm,where;
   if(g.k==="s"){own.push(g.x[0]);em=g.x[2];nm=g.x[1];where=g.x[4]==="plush"?`침실 선반에 바로 앉혔어요 · 인형 ${own.filter(k=>(SOUV.find(z=>z[0]===k)||[])[4]==="plush").length}/${SOUV.filter(z=>z[4]==="plush").length}종`:"침실 선반에 바로 놓았어요";V.r="bed"}
   if(g.k==="d"){V.dOwn.push(g.x[0]);V.dress=g.x[0];em=g.x[4]==="pj"?"🌙":"👗";nm=g.x[1];where="지금 바로 갈아입었어요";V.r="dress"}
@@ -762,7 +762,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.0";
+const VQVER="Victoria Quest v10.2";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1868,7 +1868,7 @@ function buildHouse(){const H=S.house,sc=new THREE.Scene(),R=2;// 방 하나 4�
     if(id==="crib"){x=-2.7;z=-3.3}if(id==="sofa"){x=-2.2;z=.75}if(id==="shelf"){x=-3.6;z=3.2;m.rotation.y=Math.PI/2}if(id==="piano"){x=-3.45;z=1.5;m.rotation.y=Math.PI/2}if(id==="rug"){x=-2;z=2.2}if(id==="mat"){x=-1.8;z=-1.6}if(id==="rocker"){x=-3.4;z=-1.2;m.rotation.y=Math.PI/2.5}if(id==="mobile"){x=-3.4;z=-3.45}if(id==="toybox"){x=-.8;z=-3.5}
     m.position.set(x,.07,z);sc.add(m)});
   // 빅토리아
-  const vic=chibi(vicCfg());vic.position.set(-1.7,.07,2.5);vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=joyMesh();vic.position.set(-1.7,.07,2.5);vic.scale.setScalar(1.1);sc.add(vic);
   // 아기
   let baby=null;if(S.baby){baby=babyMesh(H);sc.add(baby)}
   // 펫
@@ -2025,6 +2025,22 @@ function vicMesh(cfg){const g=new THREE.Group();g.name="vic";const ph=chibi(cfg)
       if(!(cur&&cur.loop===THREE.LoopOnce&&cur.isRunning()))act(mv?"anim_walk":"iddle");M.position.y=(.07-p.y)/(g.scale.y||1);mx.update(dt)}
   }catch(e){console.warn(e)}}).catch(()=>{});
   return g}
+
+/* v10.2 돌아다니는 빅토리아 = 교복 조이 (GPT GIF: 걷기 12칸 + 서 있기 16칸, vic_joy_atlas.webp 170×300 칸) */
+let JOYTEX=null;const JOYA={n:28,walk:[0,12],idle:[12,16],ar:170/300,H:2.0};
+function joyMesh(){const g=new THREE.Group();g.name="vic";
+  if(!JOYTEX){window.JOYWAIT=[];JOYTEX=new THREE.TextureLoader().load("vic_joy_atlas.webp",t=>{(window.JOYWAIT||[]).forEach(c=>{c.image=t.image;c.needsUpdate=true});window.JOYWAIT=[]});JOYTEX.encoding=THREE.sRGBEncoding;JOYTEX.minFilter=THREE.LinearFilter}
+  const tex=JOYTEX.clone();tex.repeat.set(1/JOYA.n,1);if(JOYTEX.image){tex.needsUpdate=true}else window.JOYWAIT.push(tex);
+  const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.1,depthWrite:true});const sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(JOYA.H*JOYA.ar,JOYA.H,1);sp.name="vicsprite";g.add(sp);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(.32,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.14,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
+  let lp=null,lt=null,face=1,wf=0,mv=0,ifr=0;
+  g.userData.tick=t=>{const dt=lt===null?0:Math.min(.1,t-lt);lt=t;const p=g.getWorldPosition(new THREE.Vector3());
+    let moving=false;if(lp){const dx=p.x-lp.x,dz=p.z-lp.z;if(Math.hypot(dx,dz)>.003){moving=true;const cam=H3&&H3.cam;if(cam){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);const s=dx*r.x+dz*r.z;if(Math.abs(s)>.0015)face=s>0?1:-1}}}
+    lp=p;mv=moving?.25:Math.max(0,mv-dt);let idx;
+    if(mv>0){wf+=dt*9;idx=JOYA.walk[0]+Math.floor(wf)%JOYA.walk[1]}else{ifr+=dt*4;idx=JOYA.idle[0]+Math.floor(ifr)%JOYA.idle[1]}
+    const w=1/JOYA.n;if(face>0||mv<=0){tex.repeat.x=w;tex.offset.x=idx*w}else{tex.repeat.x=-w;tex.offset.x=(idx+1)*w}
+    const lying=g.position.y>.5;if(lying){mat.rotation=Math.PI/2;sp.center.set(.5,.5);sp.position.y=.25}else{mat.rotation=0;sp.center.set(.5,0);sp.position.y=.07-g.position.y}g.rotation.set(0,0,0)};
+  return g}
 function vicCfg(){const d=VDRESS.find(x=>x[0]===((S.vroom&&S.vroom.dress)||"pink"))||VDRESS[0],m=(S.vroom&&S.vroom.mk)||{},pj=d[4]==="pj";return{dress:d[2],top:pj?d[2]:"#FFFFFF",hair:"#7A4A2E",tails:true,ribbon:d[3],crown:!pj,shoe:pj?"#FFFFFF":d[3],pj,veil:d[4]==="w",lip:m.lip||"",blush:m.blush||"",shadow:m.shadow||"",glitter:!!m.glitter}}
 function vrSign(txt,col){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle="#FFFFFF";g.beginPath();g.roundRect?g.roundRect(4,4,504,120,40):g.rect(4,4,504,120);g.fill();g.font="bold 64px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.fillText(txt,256,68);return new THREE.CanvasTexture(c)}
 function vrDoor(sc,T,label){const d=new THREE.Group();d.name="vdoor";d.add(at(rb(1.25,2.35,.18,T.trim,.06),0,1.17,0));d.add(at(rb(1.0,2.15,.2,"#2B2233",.02),0,1.08,0));
@@ -2177,7 +2193,7 @@ function buildRoom(){const V=vroomInit(),T=VROOM_T[V.t]||VROOM_T.royal,sc=new TH
   const LC=T.lights;for(let i=0;i<26;i++){const onB=i<13,x=onB?-3.4+i*.55:-L+.12,z=onB?-L+.12:-3.4+(i-13)*.55,y=3.18-Math.abs(Math.sin(i*1.3))*.12;const b=msh(new THREE.SphereGeometry(.05,10,8),mat(LC[i%3],{emissive:LC[i%3],emissiveIntensity:.9}));b.position.set(x,y,z);b.castShadow=false;b.name="fl";sc.add(b)}
   [[-2,-3.2],[-3.2,1.5]].forEach(([x,z])=>{const p=new THREE.PointLight("#FFE7B8",.18,4);p.position.set(x,3,z);sc.add(p)});
   // 빅토리아 · 펫
-  const vic=chibi(vicCfg());if(V.enter){vic.position.set(2.75,.07,2.35)}else if(R==="bed")vic.position.set(.4,.07,.9);else vic.position.set(.6,.07,1.7);V.enter=0;vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=joyMesh();if(V.enter){vic.position.set(2.75,.07,2.35)}else if(R==="bed")vic.position.set(.4,.07,.9);else vic.position.set(.6,.07,1.7);V.enter=0;vic.scale.setScalar(1.1);sc.add(vic);
   const pets=[];S.pets.filter(p=>!REPTILE.includes(p.k)&&(R==="bed"||R==="play")).slice(0,2).forEach((p,i)=>{const m=petModel(p.k);m.position.set(-.2+i*1.1,.08,1.9);m.rotation.y=-.4;m.scale.setScalar(1.2);sc.add(m);pets.push(m)});
   return{sc,vic,baby:null,pets,clouds:[],mbx,R,nx,box:EX.box,act:EX.act}}
 function bindRoom(B,cam,cv,st){const ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.07);B.vic.name="vic";const W={path:[],cb:null};H3.walk=W;
@@ -2235,7 +2251,7 @@ function buildTown(){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight
   [[-8,-8],[8,-8],[-8,8],[8,8],[-8,0],[8,4],[-3,-8],[3,8]].forEach(([x,z],i)=>sc.add(at(grp(at(cyl(.14,.18,1,"#B5814A",10),0,.5,0),at(sph(.7,i%2?"#7ED36A":"#93DE7F"),0,1.35,0)),x,-.2,z)));
   for(let i=0;i<40;i++){const x=(Math.random()-.5)*17,z=(Math.random()-.5)*17;if(Math.abs(x)<1.4||Math.abs(z-1.2)<1.4)continue;sc.add(at(sph(.08,["#FF7AB0","#FFC93C","#FFFFFF","#B78CFF"][i%4]),x,-.15,z))}
   const clouds=[];for(let i=0;i<4;i++){const c=grp(sph(.8,"#FFFFFF"),at(sph(.6,"#FFFFFF"),.8,-.1,0));c.position.set(-12+i*7,8,-10+i*3);sc.add(c);clouds.push(c)}
-  const vic=chibi(vicCfg());vic.position.set(-3.6,.07,3.6);vic.scale.setScalar(1.1);sc.add(vic);
+  const vic=joyMesh();vic.position.set(-3.6,.07,3.6);vic.scale.setScalar(1.1);sc.add(vic);
   const mbx=new THREE.Group();return{sc,vic,baby:null,pets:[],clouds,mbx,town:B}}
 const VERSES=[["요한복음 3:16", "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라"], ["시편 23:1", "여호와는 나의 목자시니 내가 부족함이 없으리로다"], ["빌립보서 4:13", "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라"], ["고린도후서 4:16", "그러므로 우리가 낙심하지 아니하노니 겉 사람은 후패하나 우리의 속은 날로 새롭도다"], ["데살로니가전서 5:16-18", "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라"], ["잠언 3:5", "너는 마음을 다하여 여호와를 의뢰하고 네 명철을 의지하지 말라"], ["여호수아 1:9", "내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라"], ["마태복음 5:14", "너희는 세상의 빛이라 산 위에 있는 동네가 숨기우지 못할 것이요"], ["고린도전서 13:4", "사랑은 오래 참고 사랑은 온유하며 투기하는 자가 되지 아니하며 사랑은 자랑하지 아니하며 교만하지 아니하며"], ["시편 119:105", "주의 말씀은 내 발에 등이요 내 길에 빛이니이다"], ["이사야 41:10", "두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와주리라 참으로 나의 의로운 오른손으로 너를 붙들리라"], ["마태복음 6:33", "너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"], ["시편 139:14", "내가 주께 감사하옴은 나를 지으심이 신묘막측하심이라 주의 행사가 기이함을 내 영혼이 잘 아나이다"], ["잠언 22:6", "마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라"], ["요한일서 4:19", "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라"], ["창세기 1:1", "태초에 하나님이 천지를 창조하시니라"], ["시편 8:3", "주의 손가락으로 만드신 주의 하늘과 주의 베풀어 두신 달과 별들을 내가 보오니"], ["시편 19:1", "하늘이 하나님의 영광을 선포하고 궁창이 그 손으로 하신 일을 나타내는도다"]];
 function verseToday(){const d=new Date(),k=Math.floor(d.getTime()/864e5);return VERSES[k%VERSES.length]}
@@ -2256,7 +2272,7 @@ function churchVisit(){const sun=new Date().getDay()===0,b=S.baby;S.church=S.chu
   $("#pray").onclick=()=>notesView("church");
   if($("#bchurch"))$("#bchurch").onclick=()=>{babyNeedsToday(b);if(b.did.includes("church"))return toast("오늘은 이미 함께 예배드렸어요");b.did.push("church");babyCredit();save();toast(`⛪ ${esc(b.name)}와 함께 예배드렸어요. 아기가 찬양 소리에 방긋 웃어요.`);churchVisit()}}
 /* ===== v5.4 빅토리아 하우스: 화장·잠옷·드레스·침대·놀이터·웨딩홀 ===== */
-function vdOwned(d){const V=vroomInit();if(d[4]==="w")return !!S.wed;return !(d[5]>0)||(V.dOwn||[]).includes(d[0])}
+function vdOwned(d){if(d[4]==="w")return !!S.wed;return true} /* v10.1 원장님: 옷장 옷은 보석 없이 갈아입기 */
 function vrDressMenu(menu){const V=vroomInit(),cur=V.dress||"pink";const sec=(t,ty)=>{const L=VDRESS.filter(d=>(d[4]||"d")===ty);if(!L.length)return "";return `<p class="vsec">${t}</p><div class="vgrid">${L.map(d=>{const own=vdOwned(d);return `<button type="button" data-dr="${d[0]}" class="${cur===d[0]?"on":""}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${d[2]};border:1px solid #ccc;vertical-align:-2px"></span> ${own?"✓ ":"🛍️ "}${d[1]}${own?"":` 💎${d[5]}`}</button>`}).join("")}</div>`};
   menu.innerHTML=`<b>👗 무엇으로 갈아입을까? <small>💎 ${S.gems||0}</small></b><p class="muted" style="margin:2px 0">✓ 내 옷은 언제든 공짜로 갈아입어요. 💎 표시는 처음 한 번만 사는 새 옷이에요.</p>`+sec("👗 드레스","d")+sec("🌙 잠옷","pj")+(S.wed?sec("👰 웨딩","w"):"")+`<div class="vgrid"><button type="button" data-a="x">닫기</button></div>`;menu.hidden=false;
   menu.querySelector('[data-a="x"]').onclick=()=>menu.hidden=true;
@@ -2611,7 +2627,7 @@ function bind3D(){const st=$("#stage"),cv=$("#h3d");if(!st)return;if(H3){cancelA
     H3.focus=(obj,label,go)=>{const isV=obj&&(obj===H3.B.vic||obj.name==="vic");H3.fol=isV?"vic":obj;const bb=obj&&obj.name==="baby";H3.el=isV?.2:bb?.5:.6;DIST=isV?5.6:bb?4.2:5.5;const c=$("#h3chip");if(c){c.innerHTML=`<b>${label}</b><button type="button" id="h3cgo">돌보기 ▶</button><button type="button" id="h3cx">✕</button>`;c.hidden=false;$("#h3cgo").onclick=go;$("#h3cx").onclick=()=>H3.view(window.H3VIEW||"mid")}};
     H3.view(window.H3VIEW||"mid");window.H3LAST=H3MODE;
     const rs=()=>{if(!H3||!document.body.contains(cv))return removeEventListener("resize",rs);const w=st.clientWidth,hh=st.clientHeight;r.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()};addEventListener("resize",rs);const walkStep=H3MODE==="town"?bindTown(B,cam,cv,st):H3MODE==="room"?bindRoom(B,cam,cv,st):bindWalk(B,cam,cv,st);const loop=()=>{if(!document.body.contains(cv)){r.dispose();H3=null;return}const now=performance.now(),t=(now-t0)/1000,dt=Math.min(.25,(now-tl0)/1000);tl0=now;
-      const moving=walkStep(dt);if(H3&&H3.fx&&H3.fx.length)H3.fx=H3.fx.filter(f=>f(t,dt)!==false);if(H3&&H3.fol){const T=H3.fol==="vic"?B.vic.position:H3.fol.getWorldPosition?H3.fol.getWorldPosition(new THREE.Vector3()):H3.fol;const k=Math.min(1,dt*7);tgt.x+=(T.x-tgt.x)*k;tgt.z+=(T.z-tgt.z)*k;tgt.y+=((T.y||0)+(H3.fol==="vic"?1.12:.3)-tgt.y)*k;place()}B.vic.position.y=.07+Math.abs(Math.sin(t*(moving?9:2.2)))*(moving?.09:.05);if(!moving)B.vic.rotation.y=AZ*Math.PI/180+Math.sin(t*.6)*(H3&&H3.fol==="vic"?.06:.15);if(B.vic.userData.tick)B.vic.userData.tick(t);const mt=B.mbx.getObjectByName("mtop");if(mt)mt.rotation.y=H3&&H3.music?t*3:0;
+      const moving=walkStep(dt);if(H3&&H3.fx&&H3.fx.length)H3.fx=H3.fx.filter(f=>f(t,dt)!==false);if(H3&&H3.fol){const T=H3.fol==="vic"?B.vic.position:H3.fol.getWorldPosition?H3.fol.getWorldPosition(new THREE.Vector3()):H3.fol;const k=Math.min(1,dt*7);tgt.x+=(T.x-tgt.x)*k;tgt.z+=(T.z-tgt.z)*k;tgt.y+=((T.y||0)+(H3.fol==="vic"?1.45:.3)-tgt.y)*k;place()}B.vic.position.y=.07+Math.abs(Math.sin(t*(moving?9:2.2)))*(moving?.09:.05);if(!moving)B.vic.rotation.y=AZ*Math.PI/180+Math.sin(t*.6)*(H3&&H3.fol==="vic"?.06:.15);if(B.vic.userData.tick)B.vic.userData.tick(t);const mt=B.mbx.getObjectByName("mtop");if(mt)mt.rotation.y=H3&&H3.music?t*3:0;
       if(B.baby){if(B.baby.userData.tick)B.baby.userData.tick(t);else B.baby.rotation.z=Math.sin(t*1.6)*.06}
       B.pets.forEach((p,i)=>{p.position.y=.07+Math.max(0,Math.sin(t*2.6+i))*.06;const tl=p.getObjectByName("tail");if(tl)tl.rotation.z=Math.sin(t*5+i)*.4;const f=p.getObjectByName("fish");if(f){f.position.x=Math.sin(t*1.2)*.15;f.rotation.y=Math.cos(t*1.2)>0?0:Math.PI}});
       B.sc.traverse(o=>{if(o.name==="mob")o.rotation.y=t*.6});
