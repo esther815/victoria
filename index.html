@@ -22,8 +22,8 @@
 .cheerpop{position:fixed;left:50%;top:22%;width:300px;transform:translate(-50%,0) scale(.6);z-index:10001;background:linear-gradient(135deg,#FFF4D6,#FFE3F1);border:3px solid #F59F00;border-radius:24px;padding:16px 22px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:88vw;animation:chin .35s forwards;pointer-events:none}.cheerpop b{font-size:1.5rem;display:block;color:#C2255C}.cheerpop p{margin:6px 0 0;font-size:1.05rem}.cheerfw{font-size:2rem;white-space:nowrap;animation:chfw .8s infinite alternate}.cheerpop.out{opacity:0;transition:opacity .45s}@keyframes chin{to{transform:translate(-50%,0) scale(1)}}@keyframes chfw{from{transform:scale(1)}to{transform:scale(1.25)}}
 .spban{border:3px solid #FF7AB0;background:linear-gradient(135deg,#FFF0F6,#FFF4D6)}.spban p{margin:4px 0 0}.gemfly{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:10002;font-size:2rem;font-weight:700;color:#2F6FEB;animation:gfly 1.2s ease-out forwards;pointer-events:none;text-shadow:0 2px 6px rgba(255,255,255,.9)}@keyframes gfly{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .joyface{width:min(300px,78vw);height:auto;border-radius:50%;background:#F7F0FF;display:block;margin:0 auto}
-.hud{position:relative}.vichero{position:absolute;right:6px;top:58px;height:104px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
-.hud h1{padding-right:70px}.hud .ttl,.hud .row{padding-right:84px}
+.hud{position:relative}.vichero{position:absolute;right:6px;top:50px;height:116px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.hud h1{padding-right:70px}.hud .ttl,.hud .row{padding-right:84px}.hud .bar{margin-right:84px}
 </style>
 <title>Victoria Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -761,7 +761,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v9.5";
+const VQVER="Victoria Quest v9.6";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -789,7 +789,7 @@ function home(){
   const T=[["cook","요리","10분 아침 요리","--cook","🍳"],["hist","한국사","선애의 이야기 · 7시","--hist","史"],["hz","한자","8급 합격 작전 · 7시","--hanja","漢"],["en","영어","파닉스 · 장면 영어 · 7시","--eng","A"],["ko","국어","글냥이와 탐험 · 7시","--ko","가"],["ma","수학","연산·도형·논리 게임 · 7시","--ma","±"],["sci","과학","태양계·개념어 · 7시","--sci","🪐"],["so","사회","6-2 진도 · 개념어 · 7시","--so","🌏"],["mem","기억 탐험","작업 기억 게임 · 7시","--accent","🧠"]];
   const dd=dday();
   app.innerHTML=`${S.test?`<div class="test">보호자 테스트 모드 (시간 제한 꺼짐)</div>`:""}
-  <header class="hud"><button class="gem" id="gem" type="button" aria-label="보석함">💎 ${S.gems||0}</button><img src="vic_joy.webp" class="vichero" alt="" aria-hidden="true"><h1>${hi}, ${NAME}!</h1><span class="ttl">${title()}</span>
+  <header class="hud"><button class="gem" id="gem" type="button" aria-label="보석함">💎 ${S.gems||0}</button><img src="vic_joy_idle.webp" class="vichero" alt="" aria-hidden="true"><h1>${hi}, ${NAME}!</h1><span class="ttl">${title()}</span>
    <div class="row"><span class="pill">Lv.${lv} · ${S.xp} XP</span><span class="pill">연속 ${streak()}일</span>${dd>=0?`<span class="pill" style="color:var(--hanja)">한자 시험 D-${dd===0?"DAY":dd}</span>`:""}${showD()>=0?`<span class="pill" style="color:#D6336C">🎭 발표회 D-${showD()===0?"DAY":showD()}</span>`:""}</div>
    <div class="bar"><i style="width:${pct}%"></i></div>
    <button class="rulesb" id="rulesb" type="button">📖 보석 규칙 보기</button></header>
