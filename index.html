@@ -761,7 +761,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v9.6";
+const VQVER="Victoria Quest v9.7";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -2265,13 +2265,13 @@ const MK={lip:[["","안 바르기","#C2456E"],["#FF6FA5","핑크","#FF6FA5"],["#
 function mkInit(){const V=vroomInit();V.mk=V.mk||{lip:"",blush:"",shadow:"",glitter:false};return V.mk}
 let MK3=null;
 /* 빅토리아 2D 얼굴(조이 입체 그림, 531×1000 좌표). 화장은 그림 위에 겹쳐 칠함 */
-function mkJoySVG(m){m=m||{};const u="j"+Math.random().toString(36).slice(2,7),lid=[[229,204,-8],[332,184,-14]],ch=[[226,262],[360,236]],mul='style="mix-blend-mode:multiply"';
+function mkJoySVG(m){m=m||{};const u="j"+Math.random().toString(36).slice(2,7),lid=[[534,263,34,10,-8],[637,216,22,7,-12]],ch=[[524,328,30,20],[664,282,16,21]],mul='style="mix-blend-mode:multiply"';
   const g=(id,c,a)=>`<radialGradient id="${id}${u}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
-  return `<svg viewBox="135 70 300 300" class="joyface" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빅토리아 얼굴"><defs>${m.blush?g("b",m.blush,.8):""}${m.shadow?g("s",m.shadow,.95):""}</defs><image href="vic_joy.webp" x="0" y="0" width="531" height="1000"/>
-  ${m.blush?ch.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="27" ry="19" fill="url(#b${u})" ${mul}/>`).join(""):""}
-  ${m.shadow?lid.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="9" transform="rotate(${r} ${x} ${y})" fill="url(#s${u})" ${mul}/>`).join(""):""}
-  ${m.lip?`<path d="M262,266 Q298,261 333,249" fill="none" stroke="${m.lip}" stroke-width="4.5" stroke-linecap="round" opacity=".85" ${mul}/><path d="M265,276 Q306,309 332,258" fill="none" stroke="${m.lip}" stroke-width="6" stroke-linecap="round" opacity=".7" ${mul}/>`:""}
-  ${m.glitter?[[205,196],[252,192],[312,176],[356,172],[214,214],[352,192],[236,186],[340,170]].map(([x,y],i)=>`<path d="M${x},${y-4} L${x+1.2},${y-1.2} L${x+4},${y} L${x+1.2},${y+1.2} L${x},${y+4} L${x-1.2},${y+1.2} L${x-4},${y} L${x-1.2},${y-1.2}Z" fill="#FFF" opacity="${.7+(i%3)*.1}"><animate attributeName="opacity" values=".2;1;.2" dur="${1.2+(i%4)*.3}s" repeatCount="indefinite"/></path>`).join(""):""}</svg>`}
+  return `<svg viewBox="440 130 300 300" class="joyface" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빅토리아 얼굴"><defs>${m.blush?g("b",m.blush,.8):""}${m.shadow?g("s",m.shadow,.95):""}</defs><image href="vic_joy_face.webp" x="440" y="130" width="300" height="300"/>
+  ${m.blush?ch.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#b${u})" ${mul}/>`).join(""):""}
+  ${m.shadow?lid.map(([x,y,rx,ry,r])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="url(#s${u})" ${mul}/>`).join(""):""}
+  ${m.lip?`<path d="M591,340 Q621,333 648,312 Q637,341 600,345 Q593,344 591,340Z" fill="${m.lip}" opacity=".6" ${mul}/>`:""}
+  ${m.glitter?[[505,252],[560,246],[520,240],[548,236],[625,206],[650,204],[637,198],[575,255]].map(([x,y],i)=>`<path d="M${x},${y-4} L${x+1.2},${y-1.2} L${x+4},${y} L${x+1.2},${y+1.2} L${x},${y+4} L${x-1.2},${y+1.2} L${x-4},${y} L${x-1.2},${y-1.2}Z" fill="#FFF" opacity="${.7+(i%3)*.1}"><animate attributeName="opacity" values=".2;1;.2" dur="${1.2+(i%4)*.3}s" repeatCount="indefinite"/></path>`).join(""):""}</svg>`}
 function mk3D(){const box=$("#mk3d");if(!box)return;const cv=box.querySelector("canvas"),fb=()=>{try{box.innerHTML=mkFaceSVG((S.vroom&&S.vroom.mk)||{})}catch(e){}};
   loadGLB("mari.glb").then(()=>{if(!cv.isConnected)return;let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fb()}r.setPixelRatio(1);r.setSize(640,640,false);r.outputEncoding=THREE.sRGBEncoding;
     const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xe0d0f0,.7));const dl=new THREE.DirectionalLight(0xffffff,.45);dl.position.set(1,2,4);sc.add(dl);
