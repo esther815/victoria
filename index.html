@@ -762,7 +762,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.2";
+const VQVER="Victoria Quest v10.3";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1991,7 +1991,7 @@ function vrTex(kind,a,b,rx,ry){if(kind!=="stars")return c3tex(kind,a,b,rx,ry);co
 function vrText(txt,col,bg){const c=document.createElement("canvas");c.width=512;c.height=160;const g=c.getContext("2d");if(bg){g.fillStyle=bg;g.fillRect(0,0,512,160)}g.font="italic bold 96px Georgia,serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.fillText(txt,256,84);const t=new THREE.CanvasTexture(c);return t}
 function crownModel(gold="#F3C24A"){const g=grp(at(msh(new THREE.TorusGeometry(.17,.035,8,24),gold).rotateX(Math.PI/2),0,0,0));for(let i=0;i<5;i++){const a=i/5*Math.PI*2;g.add(at(cone(.05,.16,gold,8),Math.cos(a)*.17,.09,Math.sin(a)*.17));g.add(at(sph(.03,["#FF4F8B","#7FD3FF","#B78CFF","#6EDC9A","#FF4F8B"][i]),Math.cos(a)*.17,.19,Math.sin(a)*.17))}g.add(at(sph(.045,"#FF4F8B"),0,.02,.18));return g}
 const VR_LIST=[["bed","🛏️ 침실"],["dress","👗 드레스룸"],["study","📚 공부방"],["play","🧸 놀이방"]];
-const VDRESS=[["pink","핑크","#FF7AB0","#FF4F8B","d",0],["lav","라벤더","#B78CFF","#8F6BF2","d",0],["sky","하늘","#7FC8FF","#4FA8F0","d",0],["mint","민트","#6EDC9A","#2FB673","d",0],["gold","골드","#FFD54A","#E89A20","d",0],["white","순백","#FFFFFF","#FF9EC4","d",0],["coral","코랄","#FF8A65","#E8603C","d",5],["cherry","체리 레드","#E8455A","#B8323F","d",5],["peach","피치","#FFB38A","#FF8A65","d",5],["lilac","라일락","#D9B8FF","#B78CFF","d",5],["royal","로열 블루","#4F6BF2","#FFD54A","d",5],["emerald","에메랄드","#1FAF8A","#FFD54A","d",5],["night","미드나잇","#3A2E5F","#B78CFF","d",5],["silver","실버","#C9CED6","#8F96A3","d",5],["rose","로즈골드","#E8A5A0","#C9776F","d",5],["pjstar","🌙 별빛 잠옷","#5B6BB5","#FFD54A","pj",3],["pjbun","🐰 토끼 잠옷","#FFC2D6","#FF7AB0","pj",3],["pjcloud","☁️ 구름 잠옷","#BFE3FF","#FFFFFF","pj",3],["pjberry","🍓 딸기 잠옷","#FF9EB0","#6EDC9A","pj",3],["wed1","👰 웨딩드레스","#FFFFFF","#FFD1E3","w",0]];
+const VDRESS=[["school","교복","#2B2F4A","#C9A227","u",0],["pink","핑크","#FF7AB0","#FF4F8B","d",0],["lav","라벤더","#B78CFF","#8F6BF2","d",0],["sky","하늘","#7FC8FF","#4FA8F0","d",0],["mint","민트","#6EDC9A","#2FB673","d",0],["gold","골드","#FFD54A","#E89A20","d",0],["white","순백","#FFFFFF","#FF9EC4","d",0],["coral","코랄","#FF8A65","#E8603C","d",5],["cherry","체리 레드","#E8455A","#B8323F","d",5],["peach","피치","#FFB38A","#FF8A65","d",5],["lilac","라일락","#D9B8FF","#B78CFF","d",5],["royal","로열 블루","#4F6BF2","#FFD54A","d",5],["emerald","에메랄드","#1FAF8A","#FFD54A","d",5],["night","미드나잇","#3A2E5F","#B78CFF","d",5],["silver","실버","#C9CED6","#8F96A3","d",5],["rose","로즈골드","#E8A5A0","#C9776F","d",5],["pjstar","🌙 별빛 잠옷","#5B6BB5","#FFD54A","pj",3],["pjbun","🐰 토끼 잠옷","#FFC2D6","#FF7AB0","pj",3],["pjcloud","☁️ 구름 잠옷","#BFE3FF","#FFFFFF","pj",3],["pjberry","🍓 딸기 잠옷","#FF9EB0","#6EDC9A","pj",3],["wed1","👰 웨딩드레스","#FFFFFF","#FFD1E3","w",0]];
 const MARI_TEX={};
 function mariRobe(img,col){const k=col+"|"+(img.src||img.width);if(MARI_TEX[k])return MARI_TEX[k];const w=img.width,h=img.height,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0);const d=x.getImageData(0,0,w,h),p=d.data;
   const C=new THREE.Color(col),R=C.r*255,G=C.g*255,Bc=C.b*255;
@@ -2028,20 +2028,31 @@ function vicMesh(cfg){const g=new THREE.Group();g.name="vic";const ph=chibi(cfg)
 
 /* v10.2 돌아다니는 빅토리아 = 교복 조이 (GPT GIF: 걷기 12칸 + 서 있기 16칸, vic_joy_atlas.webp 170×300 칸) */
 let JOYTEX=null;const JOYA={n:28,walk:[0,12],idle:[12,16],ar:170/300,H:2.0};
-function joyMesh(){const g=new THREE.Group();g.name="vic";
-  if(!JOYTEX){window.JOYWAIT=[];JOYTEX=new THREE.TextureLoader().load("vic_joy_atlas.webp",t=>{(window.JOYWAIT||[]).forEach(c=>{c.image=t.image;c.needsUpdate=true});window.JOYWAIT=[]});JOYTEX.encoding=THREE.sRGBEncoding;JOYTEX.minFilter=THREE.LinearFilter}
-  const tex=JOYTEX.clone();tex.repeat.set(1/JOYA.n,1);if(JOYTEX.image){tex.needsUpdate=true}else window.JOYWAIT.push(tex);
-  const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.1,depthWrite:true});const sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(JOYA.H*JOYA.ar,JOYA.H,1);sp.name="vicsprite";g.add(sp);
+/* 옷별 그림: 교복(u)·드레스(d, 하늘색 원본을 고른 색으로 칠함)·잠옷(pj, 하늘색 원본 → 색)·웨딩(w) */
+const JOYSET={u:"vic_joy_atlas.webp",d:"vic_joy_dress.webp",pj:"vic_joy_pj.webp",w:"vic_joy_wed.webp"};const JOYIMG={},JOYC={};
+function joyImg(src){return JOYIMG[src]||(JOYIMG[src]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src}))}
+function joyCanvas(key,im,col){if(JOYC[key])return JOYC[key];const cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;const x=cv.getContext("2d");x.drawImage(im,0,0);
+  if(col){const d=x.getImageData(0,0,cv.width,cv.height),p=d.data,W=cv.width,H=cv.height,T=[1,3,5].map(k=>parseInt(col.slice(k,k+2),16)/255);
+    for(let y=Math.floor(H*.27);y<H;y++)for(let xx=0;xx<W;xx++){const o=(y*W+xx)*4;if(p[o+3]<20)continue;const r=p[o]/255,g=p[o+1]/255,b=p[o+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),dd=mx-mn;if(mx<.25||dd/(mx+1e-6)<.15)continue;
+      let h=mx===r?((g-b)/dd)%6:mx===g?(b-r)/dd+2:(r-g)/dd+4;h*=60;if(h<0)h+=360;if(h<=178||h>=232)continue;const f=Math.min(1.6,(0.3*r+0.59*g+0.11*b)/0.62);
+      p[o]=Math.min(255,T[0]*f*255);p[o+1]=Math.min(255,T[1]*f*255);p[o+2]=Math.min(255,T[2]*f*255)}
+    x.putImageData(d,0,0)}
+  JOYC[key]=cv;return cv}
+function joyDress(){const V=vroomInit(),d=VDRESS.find(x=>x[0]===(V.dress||"school"))||VDRESS[0];return d}
+function joyMesh(){const g=new THREE.Group();g.name="vic";const dr=joyDress(),ty=dr[4]||"d",src=JOYSET[ty]||JOYSET.u,col=(ty==="d"||ty==="pj")?dr[2]:null;
+  const mat=new THREE.SpriteMaterial({transparent:true,alphaTest:.1,depthWrite:true});const sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(JOYA.H*JOYA.ar,JOYA.H,1);sp.name="vicsprite";sp.visible=false;g.add(sp);
+  let tex=null;joyImg(src).then(im=>{if(!im)return joyImg(JOYSET.u).then(i2=>i2&&setT(joyCanvas("u",i2,null)));setT(joyCanvas(ty+"|"+(col||""),im,col))});
+  function setT(cv){tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.LinearEncoding;tex.minFilter=THREE.LinearFilter;tex.repeat.set(1/JOYA.n,1);mat.map=tex;mat.needsUpdate=true;sp.visible=true}
   const sh=new THREE.Mesh(new THREE.CircleGeometry(.32,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.14,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
   let lp=null,lt=null,face=1,wf=0,mv=0,ifr=0;
   g.userData.tick=t=>{const dt=lt===null?0:Math.min(.1,t-lt);lt=t;const p=g.getWorldPosition(new THREE.Vector3());
-    let moving=false;if(lp){const dx=p.x-lp.x,dz=p.z-lp.z;if(Math.hypot(dx,dz)>.003){moving=true;const cam=H3&&H3.cam;if(cam){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);const s=dx*r.x+dz*r.z;if(Math.abs(s)>.0015)face=s>0?1:-1}}}
+    let moving=false;if(lp){const dx=p.x-lp.x,dz=p.z-lp.z;if(Math.hypot(dx,dz)>.003){moving=true;const cam=H3&&H3.cam;if(cam){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);const s2=dx*r.x+dz*r.z;if(Math.abs(s2)>.0015)face=s2>0?1:-1}}}
     lp=p;mv=moving?.25:Math.max(0,mv-dt);let idx;
     if(mv>0){wf+=dt*9;idx=JOYA.walk[0]+Math.floor(wf)%JOYA.walk[1]}else{ifr+=dt*4;idx=JOYA.idle[0]+Math.floor(ifr)%JOYA.idle[1]}
-    const w=1/JOYA.n;if(face>0||mv<=0){tex.repeat.x=w;tex.offset.x=idx*w}else{tex.repeat.x=-w;tex.offset.x=(idx+1)*w}
+    if(tex){const w=1/JOYA.n;if(face>0||mv<=0){tex.repeat.x=w;tex.offset.x=idx*w}else{tex.repeat.x=-w;tex.offset.x=(idx+1)*w}}
     const lying=g.position.y>.5;if(lying){mat.rotation=Math.PI/2;sp.center.set(.5,.5);sp.position.y=.25}else{mat.rotation=0;sp.center.set(.5,0);sp.position.y=.07-g.position.y}g.rotation.set(0,0,0)};
   return g}
-function vicCfg(){const d=VDRESS.find(x=>x[0]===((S.vroom&&S.vroom.dress)||"pink"))||VDRESS[0],m=(S.vroom&&S.vroom.mk)||{},pj=d[4]==="pj";return{dress:d[2],top:pj?d[2]:"#FFFFFF",hair:"#7A4A2E",tails:true,ribbon:d[3],crown:!pj,shoe:pj?"#FFFFFF":d[3],pj,veil:d[4]==="w",lip:m.lip||"",blush:m.blush||"",shadow:m.shadow||"",glitter:!!m.glitter}}
+function vicCfg(){const d=VDRESS.find(x=>x[0]===((S.vroom&&S.vroom.dress)||"school"))||VDRESS[0],m=(S.vroom&&S.vroom.mk)||{},pj=d[4]==="pj";return{dress:d[2],top:pj?d[2]:"#FFFFFF",hair:"#7A4A2E",tails:true,ribbon:d[3],crown:!pj,shoe:pj?"#FFFFFF":d[3],pj,veil:d[4]==="w",lip:m.lip||"",blush:m.blush||"",shadow:m.shadow||"",glitter:!!m.glitter}}
 function vrSign(txt,col){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle="#FFFFFF";g.beginPath();g.roundRect?g.roundRect(4,4,504,120,40):g.rect(4,4,504,120);g.fill();g.font="bold 64px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;g.fillText(txt,256,68);return new THREE.CanvasTexture(c)}
 function vrDoor(sc,T,label){const d=new THREE.Group();d.name="vdoor";d.add(at(rb(1.25,2.35,.18,T.trim,.06),0,1.17,0));d.add(at(rb(1.0,2.15,.2,"#2B2233",.02),0,1.08,0));
   const leaf=new THREE.Group();leaf.add(at(rb(.96,2.08,.08,T.wood==="#FFFFFF"?T.quilt2:T.wood,.04),.48,0,0));leaf.add(at(rb(.7,.7,.02,"#FFFFFF",.02),.48,.45,.05));leaf.add(at(rb(.7,.7,.02,"#FFFFFF",.02),.48,-.45,.05));leaf.add(at(sph(.05,T.trim),.85,0,.07));leaf.position.set(-.48,1.06,.06);leaf.rotation.y=-.75;d.add(leaf);
@@ -2273,8 +2284,8 @@ function churchVisit(){const sun=new Date().getDay()===0,b=S.baby;S.church=S.chu
   if($("#bchurch"))$("#bchurch").onclick=()=>{babyNeedsToday(b);if(b.did.includes("church"))return toast("오늘은 이미 함께 예배드렸어요");b.did.push("church");babyCredit();save();toast(`⛪ ${esc(b.name)}와 함께 예배드렸어요. 아기가 찬양 소리에 방긋 웃어요.`);churchVisit()}}
 /* ===== v5.4 빅토리아 하우스: 화장·잠옷·드레스·침대·놀이터·웨딩홀 ===== */
 function vdOwned(d){if(d[4]==="w")return !!S.wed;return true} /* v10.1 원장님: 옷장 옷은 보석 없이 갈아입기 */
-function vrDressMenu(menu){const V=vroomInit(),cur=V.dress||"pink";const sec=(t,ty)=>{const L=VDRESS.filter(d=>(d[4]||"d")===ty);if(!L.length)return "";return `<p class="vsec">${t}</p><div class="vgrid">${L.map(d=>{const own=vdOwned(d);return `<button type="button" data-dr="${d[0]}" class="${cur===d[0]?"on":""}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${d[2]};border:1px solid #ccc;vertical-align:-2px"></span> ${own?"✓ ":"🛍️ "}${d[1]}${own?"":` 💎${d[5]}`}</button>`}).join("")}</div>`};
-  menu.innerHTML=`<b>👗 무엇으로 갈아입을까? <small>💎 ${S.gems||0}</small></b><p class="muted" style="margin:2px 0">✓ 내 옷은 언제든 공짜로 갈아입어요. 💎 표시는 처음 한 번만 사는 새 옷이에요.</p>`+sec("👗 드레스","d")+sec("🌙 잠옷","pj")+(S.wed?sec("👰 웨딩","w"):"")+`<div class="vgrid"><button type="button" data-a="x">닫기</button></div>`;menu.hidden=false;
+function vrDressMenu(menu){const V=vroomInit(),cur=V.dress||"school";const sec=(t,ty)=>{const L=VDRESS.filter(d=>(d[4]||"d")===ty);if(!L.length)return "";return `<p class="vsec">${t}</p><div class="vgrid">${L.map(d=>{const own=vdOwned(d);return `<button type="button" data-dr="${d[0]}" class="${cur===d[0]?"on":""}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${d[2]};border:1px solid #ccc;vertical-align:-2px"></span> ${own?"✓ ":"🛍️ "}${d[1]}${own?"":` 💎${d[5]}`}</button>`}).join("")}</div>`};
+  menu.innerHTML=`<b>👗 무엇으로 갈아입을까? <small>💎 ${S.gems||0}</small></b><p class="muted" style="margin:2px 0">✓ 내 옷은 언제든 공짜로 갈아입어요. 💎 표시는 처음 한 번만 사는 새 옷이에요.</p>`+sec("🎒 교복","u")+sec("👗 드레스","d")+sec("🌙 잠옷","pj")+(S.wed?sec("👰 웨딩","w"):"")+`<div class="vgrid"><button type="button" data-a="x">닫기</button></div>`;menu.hidden=false;
   menu.querySelector('[data-a="x"]').onclick=()=>menu.hidden=true;
   menu.querySelectorAll("[data-dr]").forEach(b=>b.onclick=()=>{const d=VDRESS.find(x=>x[0]===b.dataset.dr);if(!vdOwned(d)){if(!spend(d[5]))return toast(`💎 ${d[5]}개가 필요해요. 퀘스트로 보석을 모아 봐!`);V.dOwn=V.dOwn||[];V.dOwn.push(d[0]);toast(`✨ ${d[1]}은(는) 이제 내 옷! 다음부터는 공짜로 갈아입어요`)}V.dress=d[0];save();toast(d[4]==="pj"?"🌙 잠옷으로 갈아입었어요. 침대에서 푹 잘 수 있어요!":"👗 갈아입었어요! 집·마을에서도 이 옷을 입어요");houseView()})}
 /* 화장 */
@@ -2339,7 +2350,7 @@ function mk3D(){const box=$("#mk3d");if(!box)return;const cv=box.querySelector("
     const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xe0d0f0,.7));const dl=new THREE.DirectionalLight(0xffffff,.45);dl.position.set(1,2,4);sc.add(dl);
     const v=chibi(vicCfg());sc.add(v);const cam=new THREE.PerspectiveCamera(24,1,.05,20);cam.position.set(0,1.4,3.4);cam.lookAt(0,1.38,0);
     const t0=performance.now();const loop=()=>{if(!cv.isConnected){r.dispose();return}const t=(performance.now()-t0)/1000;v.rotation.y=Math.sin(t*.7)*.28;if(v.userData.tick)v.userData.tick(t);r.render(sc,cam);requestAnimationFrame(loop)};loop()}).catch(fb)}
-function mkFaceSVG(m){const u="u"+(mkFaceSVG.n=(mkFaceSVG.n||0)+1);const V=vroomInit(),dr=(VDRESS.find(d=>d[0]===(V.dress||"pink"))||[0,0,"#FF9EC4"])[2],H="#6B3E26",H2="#8E5A3A",lip=m.lip||"#F2A0AC",bl=m.blush||"#FFB0BE";
+function mkFaceSVG(m){const u="u"+(mkFaceSVG.n=(mkFaceSVG.n||0)+1);const V=vroomInit(),dr=(VDRESS.find(d=>d[0]===(V.dress||"school"))||[0,0,"#FF9EC4"])[2],H="#6B3E26",H2="#8E5A3A",lip=m.lip||"#F2A0AC",bl=m.blush||"#FFB0BE";
   const star=(x,y,r,c,d)=>`<path d="M${x} ${y-r} Q${x+r*.18} ${y-r*.18} ${x+r} ${y} Q${x+r*.18} ${y+r*.18} ${x} ${y+r} Q${x-r*.18} ${y+r*.18} ${x-r} ${y} Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></path>`;
   const eye=(x,s)=>`${m.shadow?`<path d="M${x-17} 112 Q${x-14} 92 ${x} 92 Q${x+14} 92 ${x+17} 112 Q${x} 100 ${x-17} 112Z" fill="url(#mkSh${u})"/>`:""}
    <path d="M${x-14} 117 Q${x-14} 101 ${x} 101 Q${x+14} 101 ${x+14} 117 Q${x+13} 133 ${x} 133 Q${x-13} 133 ${x-14} 117Z" fill="#FFFFFF"/>
