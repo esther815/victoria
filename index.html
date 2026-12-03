@@ -564,7 +564,7 @@ function hourNow(){const d=new Date();return d.getHours()+d.getMinutes()/60}
 function isOpen(h){return S.test||hourNow()>=h}
 const DAILY=5;
 function subjComplete(t){try{if(t==="hist")return S.hist.n>=HSTORY.length;if(t==="hz")return S.hz.n>=HZDAYS.length;if(t==="en")return S.en.n>=ENGDAYS.length;if(t==="ko")return S.ko.n>=KO.length;
-  if(t==="ma"){maInit();return Object.entries(MTRK).every(([k,v])=>(S.ma.t[k]||0)>=v.list.length)}if(t==="sci"){sciInit();skInit();return S.sci.lv>=SCI.length&&SKU.every(U=>S.sk.done[U[0]])}if(t==="so"){soInit();return SOU.every(U=>S.so.done[U[0]])}}catch(e){}return false}
+  if(t==="ma"){maInit();return Object.entries(MTRK).every(([k,v])=>(k==="mid"&&!midOpen())||(S.ma.t[k]||0)>=v.list.length)}if(t==="sci"){sciInit();skInit();return S.sci.lv>=SCI.length&&SKU.every(U=>S.sk.done[U[0]])}if(t==="so"){soInit();return SOU.every(U=>S.so.done[U[0]])}}catch(e){}return false}
 function dailyMax(t){if(t==="ma")return subjComplete(t)?3:5;return subjComplete(t)?1:2}
 function doneToday(t){if(!S[t])return false;return S[t].last===today()&&(S[t].cnt||1)>=dailyMax(t)&&!S.test}
 function markDone(t){evLog(t);const d=today(),was=S[t].last===d;if(was)S[t].cnt=(S[t].cnt||1)+1;else S[t].cnt=1;S[t].last=d;S[t].n++;checkGem();if(!was&&courseToday().some(x=>x.k===t))courseToast();setTimeout(momDaily,1500);setTimeout(()=>momStatus(),2500);if(!was)studyCheer(t)}
@@ -762,7 +762,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.5";
+const VQVER="Victoria Quest v10.6";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1396,7 +1396,7 @@ function reportText(){const d=new Date(),td=today(),c=t=>S[t].last===td?(S[t].cn
 漢 한자: 오늘 ${c("hz")}개${(()=>{const a=Object.keys(hzF()),l=hzFList();return a.length?` · 집중 반복 ${a.length-l.length}/${a.length}자 외움`:""})()} · ${hzLearnedChars(Math.min(S.hz.n,HZDAYS.length)).length}/${HZB}자 (${Math.min(S.hz.n,HZDAYS.length)}/${HZDAYS.length}과)${S.hz.best?` · 모의시험 최고 ${S.hz.best}/25`:""} · 시험 D-${Math.max(dday(),0)}
 🔤 영어: 오늘 ${c("en")}개 · Day ${Math.min(S.en.n,ENGDAYS.length)}/${ENGDAYS.length}
 ${(S.hardQ||[]).filter(h=>h.d===td).length?`🙋 말이 어려웠던 문제 ${(S.hardQ||[]).filter(h=>h.d===td).length}개: ${(S.hardQ||[]).filter(h=>h.d===td).slice(-3).map(h=>"「"+h.q+"」").join(" / ")}\n`:""}📘 국어: 오늘 ${c("ko")}개 · ${Math.min(S.ko.n,KO.length)}/${KO.length}과 · 개념어 마스터 ${kwCount()}/${KW.length}${(()=>{kwInit();const u=Object.entries(S.kw.w).filter(([t,v])=>v.unk&&!kwMastered(t)).map(([t])=>t);return u.length?`\n   🔸 아직 익히는 개념어: ${u.slice(0,8).join(", ")}`:""})()}${S.ko.writes.length&&S.ko.writes.at(-1).d===td?`\n   ✏️ 생각 한 줄: “${S.ko.writes.at(-1).a}”`:""}
-🔢 수학: 오늘 ${c("ma")}개 · ${(()=>{maInit();return Object.entries(MTRK).map(([k,t])=>`${t.n.split(" ")[1]} ${Math.min(S.ma.t[k],t.list.length)}/${t.list.length}`).join(" · ")})()}${S.ma.writes.length&&S.ma.writes.at(-1).d===td?`\n   ✏️ 말로 설명: “${S.ma.writes.at(-1).a}”`:""}
+🔢 수학: 오늘 ${c("ma")}개 · ${(()=>{maInit();return Object.entries(MTRK).filter(([k])=>k!=="mid"||midOpen()).map(([k,t])=>`${t.n.split(" ")[1]} ${Math.min(S.ma.t[k],t.list.length)}/${t.list.length}`).join(" · ")})()}${S.ma.writes.length&&S.ma.writes.at(-1).d===td?`\n   ✏️ 말로 설명: “${S.ma.writes.at(-1).a}”`:""}
 🪐 과학: ${S.sci&&S.sci.built?`태양계 완성 · 과학 ${S.sci.lv}/${SCI.length}단계`:`태양계 조립 ${Math.max(0,(S.sci&&S.sci.step||1)-1)}/8`}
 🧠 기억 탐험: ${S.mem&&S.mem.last===td?`오늘 완료 · 발자국 최고 ${(S.mem.log.at(-1)||{}).corsi||0}개`:"오늘 안 함"}
 ⭐ Lv.${Math.floor(S.xp/50)+1} · ${S.xp} XP · 연속 ${streak()}일
@@ -3354,7 +3354,7 @@ function midFs(f){return Object.entries(f).filter(([b,e])=>e>0).map(([b,e])=>e>1
 function midWrong(f){const ks=Object.keys(f),o=[],c1={...f};c1[ks[0]]++;o.push(midFs(c1));const c2={...f};if(c2[ks[ks.length-1]]>1)c2[ks[ks.length-1]]--;else c2[ks[ks.length-1]]=2;o.push(midFs(c2));const n=ks.reduce((a,k)=>a*k**f[k],1);if(f[2]>=2){const c3={...f};c3[2]-=2;o.push(["4",midFs(c3)].filter(Boolean).join(" × ").replace(/ × $/,""))}else o.push(`${ks[0]} × ${n/ks[0]}`);return uniq(midFs(f),o)}
 function midGcd(a,b){return b?midGcd(b,a%b):a}
 function midLine(){let t="";for(let i=-5;i<=5;i++){const x=20+(i+5)*22;t+=`<line x1="${x}" y1="22" x2="${x}" y2="32" stroke="#5B4BD6" stroke-width="2"/><text x="${x}" y="48" font-size="11" text-anchor="middle" fill="${i<0?"#D9485F":i>0?"#2F6FEB":"#1E2940"}">${i>0?"+"+i:i<0?"−"+(-i):"0"}</text>`}return SV(260,60,`<line x1="10" y1="27" x2="250" y2="27" stroke="#5B4BD6" stroke-width="2.5"/>${t}`)}
-function midOpen(){return today()>=PMDATES.grad}
+function midOpen(){return !!S.midOn}
 function sbTrk(n){for(const k in MTRK){const i=MTRK[k].list.findIndex(x=>x[0]==="sb"&&x[1]===n);if(i>=0)return[i+1,MTRK[k].list.length,k]}return[n+1,SB.length,"shape"]}function sbPos(n){return sbTrk(n)[0]}
 function sbLesson(n,practice){const L=SB[n];let i=0;
   const card=()=>{const c=L.c[i];app.innerHTML=hdr((L.boss?"🏆 ":L.mid?"🏫 ":"🏰 ")+`${L.mid?"중1 수학 ":""}${sbPos(n)}단계`)+`<div class="card"><div class="row"><span class="pill">${L.mid?(L.boss?"🏫 중1 보스 💎8":"🏫 중1 예습 💎3"):L.boss?"보스 스테이지 💎8":"도장깨기 💎3"}</span><span class="pill">${sbTrk(n)[0]} / ${sbTrk(n)[1]}</span></div><h3 style="text-align:center">${L.t}</h3><div class="dots">${L.c.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div><div class="hstory"><span class="hem">${c[0]}</span></div>
@@ -4119,7 +4119,7 @@ function revDone(){const was=S.rev&&S.rev.d===today();S.rev={d:today()};save();c
 function slotSub(k){if(k==="so"){soInit();const n=SOU.find(U=>!S.so.done[U[0]]);return n?`${n[1]}${n[2]==="6-2"?" · 학교 진도":""}`:"복습"}
   if(k==="sci"){skInit();const n=SKU.find(U=>!S.sk.done[U[0]]);return n?`개념어 · ${n[1]}`:"태양계 탐험"}
   if(k==="rev"){const w=wrongPool().length;const c=soDue().length+skDue().length+kwDue().length;return w?`오답 ${Math.min(5,w)}개만 풀면 완료! (남은 ${w}개)`:c?`개념어 복습 ${c}개`:"복습할 게 없으면 눌러서 바로 통과"}
-  if(k==="ma"){maInit();const nx=Object.entries(MTRK).find(([kk,v])=>(S.ma.t[kk]||0)<v.list.length);return nx?`${nx[1].n} 다음 단계`:"복습"}if(k==="hz"&&dday()>=0)return `시험 D-${dday()} · 퀴즈나 실전 도전`;if(k==="ko")return "글냥이와 탐험";if(k==="hist")return "선애의 이야기";if(k==="hz")return "8급 합격 작전";if(k==="en")return "파닉스 · 장면 영어";if(k==="mem")return "작업 기억 게임";if(k==="fr"){const n=frNext();return `${FRCAT[n[1]]} · ${frWho(n[2])[0]}`}return ""}
+  if(k==="ma"){maInit();const nx=Object.entries(MTRK).find(([kk,v])=>(kk!=="mid"||midOpen())&&(S.ma.t[kk]||0)<v.list.length);return nx?`${nx[1].n} 다음 단계`:"복습"}if(k==="hz"&&dday()>=0)return `시험 D-${dday()} · 퀴즈나 실전 도전`;if(k==="ko")return "글냥이와 탐험";if(k==="hist")return "선애의 이야기";if(k==="hz")return "8급 합격 작전";if(k==="en")return "파닉스 · 장면 영어";if(k==="mem")return "작업 기억 게임";if(k==="fr"){const n=frNext();return `${FRCAT[n[1]]} · ${frWho(n[2])[0]}`}return ""}
 function slotGo(k){if(k==="rev")return revSlot();if(k==="so")return soc();if(k==="fr")return frRun(frNext()[0]);({hist,hz,en,mem,ko,ma,sci})[k]()}
 function revSlot(){if(wrongPool().length)return wrongReview();if(soDue().length)return soReview();if(skDue().length)return skReview();if(kwDue().length)return kwReview(()=>{revDone();home()});
   const seenSo=SOALL.some(x=>soSeen(x.t)&&!soMast(x.t)),seenSk=SKALL.some(x=>skSeen(x.t)&&!skMast(x.t));if(seenSo)return soReview();if(seenSk)return skReview();
@@ -4676,7 +4676,7 @@ function progRows(){maInit();sciInit();koInit();const r=[],pc=(a,b)=>`${Math.min
   r.push(["漢 한자",pc(S.hz.n,HZDAYS.length),`익힌 한자 ${hzLearnedChars(Math.min(S.hz.n,HZDAYS.length)).length}/${HZB}자${S.hz.best?` · 모의 최고 ${S.hz.best}/25`:""}`]);
   r.push(["🔤 영어",pc(S.en.n,ENGDAYS.length),S.en.n<ENGDAYS.length?(ENGDAYS[S.en.n].title||"알파벳"):"완료"]);
   r.push(["📘 국어",pc(S.ko.n,KO.length),S.ko.n<KO.length?KO[S.ko.n].t:"복습 단계"]);
-  Object.entries(MTRK).forEach(([k,t])=>{const p=S.ma.t[k];r.push([t.n.replace(" 도장깨기",""),pc(p,t.list.length),p<t.list.length?mtTitle(t.list[p]):"완료"])});
+  Object.entries(MTRK).forEach(([k,t])=>{if(k==="mid"&&!midOpen())return;const p=S.ma.t[k];r.push([t.n.replace(" 도장깨기",""),pc(p,t.list.length),p<t.list.length?mtTitle(t.list[p]):"완료"])});
   r.push(["🪐 과학",S.sci.built?pc(S.sci.lv,SCI.length):`조립 ${Math.max(0,S.sci.step-1)}/8`,S.sci.built?(S.sci.lv<SCI.length?SCI[S.sci.lv].t:"완료"):"태양계 조립 중"]);
   soInit();{const nx=SOU.find(U=>!S.so.done[U[0]]);r.push(["🌏 사회",`${Object.keys(S.so.done).length}/${SOU.length} 단원 · ⭐${soCount()}`,nx?`${SOSEM[nx[2]].split(" · ")[0]} ${nx[1]}`:"완료"])}
   {const nk=SKU.find(U=>!skInit().done[U[0]]);r.push(["🔬 과학 개념어",`${Object.keys(skInit().done).length}/${SKU.length} 단원 · ⭐${skCount()}`,nk?`${nk[2]}학년 ${nk[1]}`:"완료"])}
