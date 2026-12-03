@@ -190,6 +190,7 @@ button:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-
 .mpic{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}.prompt svg,.opt svg{max-width:100%;height:auto}.prompt .fbar{display:block;margin:6px auto}
 .skipb{display:block;width:100%;margin-top:10px;border:2px dashed #FFC93C;background:#FFF9E6;border-radius:14px;padding:10px;font:inherit;color:#B07A00}.gqhead{background:#FFF4D6;border-radius:14px;padding:10px;text-align:center;margin-bottom:8px}.gembox{font-size:4rem;text-align:center;cursor:pointer;animation:pop .5s}.gembox.open{font-size:2.6rem}
 .opt.sel{outline:4px solid #7C6CF0;background:#F3F0FF;transform:scale(1.03)}.cfmbar{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}.cfmbar button{white-space:nowrap;padding-left:6px;padding-right:6px}
+.qgtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.05rem;margin-bottom:6px}.qghp{letter-spacing:1px}.qgcombo{text-align:center;color:#E8603C;font-weight:800;font-size:1.1rem;animation:qgpop .4s}@keyframes qgpop{0%{transform:scale(.6);opacity:.3}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}.qgo .opt.no{opacity:1}.qgfb{margin-top:10px;padding:12px;border-radius:14px;animation:qgpop .3s}.qgfb.ok{background:color-mix(in srgb,var(--good) 12%,var(--card))}.qgfb.no{background:color-mix(in srgb,var(--bad) 10%,var(--card))}.qgcard{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--card);line-height:1.65}.qgsc{font-size:2.1rem;font-weight:800;margin:4px 0}.qgend{text-align:center}.qgbig{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:1.3rem;width:100%;margin:10px 0}.qgbig small{font-size:.85rem;opacity:.9}
 .vbub{position:absolute;left:0;top:0;z-index:4;background:#fff;color:#E0457F;font-family:var(--display);font-size:.9rem;padding:6px 12px;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.15);white-space:normal;max-width:200px;width:max-content;text-align:center;pointer-events:none;transition:opacity .3s}.vbub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .vmenu{position:absolute;left:8px;right:8px;bottom:34px;background:rgba(255,255,255,.96);border-radius:18px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:5;font-size:.9rem}.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.vgrid button{border:0;border-radius:12px;background:#FFE3EF;padding:8px 4px;font:inherit;font-size:.82rem}.vgrid button:disabled{opacity:.5}
 .mlist{padding-left:1.2em;margin:4px 0}.mlist li{display:flex;align-items:center;gap:8px;margin:6px 0}.mlist li span{flex:1}.mlist em{color:var(--muted);font-style:normal;font-size:.85rem}
@@ -762,7 +763,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.6";
+const VQVER="Victoria Quest v10.7";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -3894,16 +3895,9 @@ function skCards(u,cb){const U=SKU.find(x=>x[0]===u),ws=U[4];let k=0;
     $("#sp").onclick=()=>sayKo(`${w[0]}. ${w[2]} 예를 들면, ${w[3]}`);$("#pv").onclick=()=>{k--;draw()};$("#nx").onclick=()=>{if(k<ws.length-1){k++;draw()}else cb()}};draw()}
 function skUnit(u,again){const U=SKU.find(x=>x[0]===u),s=skInit();skCards(u,()=>quiz({title:`${U[3]} ${U[1]} 개념어`,qs:skUnitQs(u),pass:Math.ceil((Math.max(8,SKU.find(x=>x[0]===u)[4].length)+(SKWHY[u]||[]).length)*.75),remake:()=>skUnitQs(u),onAnswer:(q,ok)=>q.sk&&skMark(q.sk,ok),
   onPass:sc=>{s.pend={u,sc}},after:()=>{if(s.pend&&s.pend.u===u){const sc=s.pend.sc;s.pend=null;habruta("sk",u,sc)}else skHub()},afterLabel:"다음 ▶"}))}
-function skReview(){const due=skDue(),pool=due.length?due:shuffle(SKALL.filter(x=>skSeen(x.t)&&!skMast(x.t)).map(x=>x.t));const list=shuffle(pool).slice(0,10);if(!list.length)return toast("복습할 개념어가 아직 없어요. 단원부터 열어 봐요!");
-  quiz({title:"🔁 과학 개념어 복습",qs:list.map((t,i)=>skQ(skOf(t),i)),onAnswer:(q,ok)=>q.sk&&skMark(q.sk,ok),onPass:sc=>{revDone();if(sc===list.length){S.gems=(S.gems||0)+1;toast("🔁 복습 만점! 💎+1")}addXP(10);save()},after:skHub,afterLabel:"개념어 지도로"})}
+function skReview(){qgReview(QG.sk)}
 function skDict(){app.innerHTML=hdr("📘 과학 개념어 사전")+SKU.map(U=>`<div class="card"><h3>${U[3]} ${U[1]} <small class="muted">${U[2]}학년</small></h3><ul class="skdl">${U[4].map(w=>`<li><b>${skMast(w[0])?"⭐ ":""}${w[0]}</b>${w[1]?` <small class="muted">${w[1]}</small>`:""}<br><span>${w[2]}</span><br><small class="muted">예) ${w[3]}</small></li>`).join("")}</ul></div>`).join("");bindBack()}
-function skHub(){const s=skInit(),n=skCount(),due=skDue().length;
-  app.innerHTML=hdr("🔬 과학 개념어 탐험")+`<div class="card"><div class="row"><h3>⭐ 과학 개념어 마스터</h3><span class="pill">${n} / ${SKALL.length}</span></div><div class="bar"><i style="width:${n/SKALL.length*100}%;background:#2FB673"></i></div>
-   <p class="muted">초등 3~6학년 과학 전 영역 ${SKU.length}개 단원, 개념어 ${SKALL.length}개. 서로 다른 날 3번 맞히면 ⭐마스터!</p>
-   <div class="btns2"><button class="big" id="skr" type="button">🔁 복습 ${due}개</button><button class="big alt" id="skd" type="button">📘 개념어 사전</button></div></div>
-   ${[["3~4","3~4학년"],["3~6","3~6학년 이어지는 단원"],["5~6","5~6학년"]].map(([g,gt])=>`<div class="card"><h3>${gt}</h3><div class="skmap">${SKU.filter(U=>U[2]===g).map(U=>{const d=!!s.done[U[0]],m=U[4].filter(w=>skMast(w[0])).length;return `<button type="button" class="skst ${d?"on":""}" data-u="${U[0]}"><span class="skem">${U[3]}</span><b>${U[1]}</b><small>${d?`🏅 도장 · ⭐${m}/${U[4].length}`:`개념어 ${U[4].length}개`}</small></button>`}).join("")}</div></div>`).join("")}
-   <p class="muted" style="text-align:center">퀴즈 통과 → 내 말로 설명하기 + 질문 하나 쓰면 도장! 첫 도장 💎+1</p>`;
-  bindBack();$("#skr").onclick=skReview;$("#skd").onclick=skDict;app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>skUnit(b.dataset.u))}
+function skHub(){qgHub(QG.sk)}
 
 /* 초등 사회 개념어 (2022 개정 성취기준 기준) [id, 단원, 학기, 그림, 성취기준, [[개념어,한자,뜻,예]]] — 6-2(지금 학교 진도) 먼저 */
 const SOU=[
@@ -4097,30 +4091,77 @@ function soCards(u,cb){const U=SOU.find(x=>x[0]===u),ws=U[5];let k=0;
 function soUnit(u){const U=SOU.find(x=>x[0]===u),s=soInit(),tot=Math.max(8,U[5].length)+(SOWHY[u]||[]).length;
   soCards(u,()=>quiz({title:`${U[3]} ${U[1]} 개념어`,qs:soUnitQs(u),pass:Math.ceil(tot*.75),remake:()=>soUnitQs(u),onAnswer:(q,ok)=>q.so&&soMark(q.so,ok),
    onPass:sc=>{s.pend={u,sc}},after:()=>{if(s.pend&&s.pend.u===u){const sc=s.pend.sc;s.pend=null;habruta("so",u,sc)}else soc()},afterLabel:"다음 ▶"}))}
-function soReview(){const due=soDue(),pool=due.length?due:shuffle(SOALL.filter(x=>soSeen(x.t)&&!soMast(x.t)).map(x=>x.t)),list=shuffle(pool).slice(0,10);if(!list.length)return toast("복습할 개념어가 아직 없어요. 단원부터 열어 봐요!");
-  quiz({title:"🔁 사회 개념어 복습",qs:list.map((t,i)=>soQ(soOf(t),i)),onAnswer:(q,ok)=>q.so&&soMark(q.so,ok),onPass:sc=>{revDone();if(sc===list.length){S.gems=(S.gems||0)+1;toast("🔁 복습 만점! 💎+1")}addXP(10);save()},after:soc,afterLabel:"사회 지도로"})}
+function soReview(){qgReview(QG.so)}
 function soDict(){app.innerHTML=hdr("📙 사회 개념어 사전")+SOU.map(U=>`<div class="card"><h3>${U[3]} ${U[1]} <small class="muted">${SOSEM[U[2]]}</small></h3><ul class="skdl">${U[5].map(w=>`<li><b>${soMast(w[0])?"⭐ ":""}${w[0]}</b>${w[1]?` <small class="muted">${w[1]}</small>`:""}<br><span>${w[2]}</span><br><small class="muted">예) ${w[3]}</small></li>`).join("")}</ul></div>`).join("");bindBack()}
-function soc(){const s=soInit(),n=soCount(),due=soDue().length,cur=SOU.filter(U=>U[2]==="6-2"),next=cur.find(U=>!s.done[U[0]]);
-  app.innerHTML=hdr("🌏 사회 개념어 탐험")+`<div class="card"><div class="row"><h3>⭐ 사회 개념어 마스터</h3><span class="pill">${n} / ${SOALL.length}</span></div><div class="bar"><i style="width:${n/SOALL.length*100}%;background:#3B82C4"></i></div>
-   <p class="muted">초등 사회 ${SOU.length}개 단원, 개념어 ${SOALL.length}개. 학교 진도(6학년 2학기)부터 시작해요. 서로 다른 날 3번 맞히면 ⭐마스터!</p>
-   ${next?`<button class="big" id="sonext" type="button">▶ 오늘 진도: ${next[3]} ${next[1]}</button>`:""}
-   <div class="btns2"><button class="big alt" id="sor" type="button">🔁 복습 ${due}개</button><button class="big alt" id="sod" type="button">📙 개념어 사전</button></div></div>
-   ${Object.keys(SOSEM).map(g=>`<div class="card ${g==="6-2"?"socur":""}"><h3>${g==="6-2"?"📍 ":""}${SOSEM[g]}</h3><div class="skmap">${SOU.filter(U=>U[2]===g).map(U=>{const d=!!s.done[U[0]],m=U[5].filter(w=>soMast(w[0])).length;return `<button type="button" class="skst so ${d?"on":""}" data-u="${U[0]}"><span class="skem">${U[3]}</span><b>${U[1]}</b><small>${d?`🏅 도장 · ⭐${m}/${U[5].length}`:`개념어 ${U[5].length}개`}</small></button>`}).join("")}</div></div>`).join("")}
-   <p class="muted" style="text-align:center">퀴즈 통과 → 내 말로 설명하기 + 질문 하나 쓰면 도장! 첫 도장 💎+1</p>`;
-  bindBack();if($("#sonext"))$("#sonext").onclick=()=>soUnit(next[0]);$("#sor").onclick=soReview;$("#sod").onclick=soDict;app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>soUnit(b.dataset.u))}
+function soc(){qgHub(QG.so)}
+/* v10.7 🎮 사회·과학 퀴즈 게임 (진도 대신 게임: 오늘의 퀴즈 · 스피드 60초 · 주제 퀴즈 · 복습 게임) */
+const QG={so:{nm:"사회",em:"🌏",col:"#3B82C4",ALL:()=>SOALL,U:()=>SOU,ws:U=>U[5],init:soInit,mark:soMark,mast:soMast,seen:soSeen,due:soDue,Q:soQ,why:soWhyQs,of:soOf,cnt:soCount,key:"so",hub:()=>qgHub(QG.so),dict:()=>soDict()},
+ sk:{nm:"과학",em:"🔬",col:"#2FB673",ALL:()=>SKALL,U:()=>SKU,ws:U=>U[4],init:skInit,mark:skMark,mast:skMast,seen:skSeen,due:skDue,Q:skQ,why:skWhyQs,of:skOf,cnt:skCount,key:"sci",hub:()=>qgHub(QG.sk),dict:()=>skDict()}};
+let QGCTX=null;function qgTone(ok){try{QGCTX=QGCTX||new(window.AudioContext||window.webkitAudioContext)();QGCTX.resume();const c=QGCTX,t=c.currentTime;(ok?[660,880]:[300,220]).forEach((fq,k)=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?"triangle":"sine";o.frequency.value=fq;g.gain.setValueAtTime(.0001,t+k*.12);g.gain.exponentialRampToValueAtTime(.18,t+k*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+k*.12+.2);o.connect(g);g.connect(c.destination);o.start(t+k*.12);o.stop(t+k*.12+.22)})}catch(e){}}
+function qgPick(c,n){const A=c.ALL(),ord=c===QG.so?["6-2","6-1","5-2","5-1","3~4"]:null,order=ord?A.slice().sort((a,b)=>ord.indexOf(a.g)-ord.indexOf(b.g)):A,out=[],add=x=>{if(x&&!out.includes(x)&&out.length<n)out.push(x)};
+  shuffle(c.due()).slice(0,4).map(c.of).forEach(add);const unseen=order.filter(x=>!c.seen(x.t));unseen.slice(0,4).forEach(add);
+  shuffle(A.filter(x=>c.seen(x.t)&&!c.mast(x.t))).forEach(add);unseen.forEach(add);shuffle(A).forEach(add);return shuffle(out)}
+function qgame(o){const c=o.c,total=o.qs?o.qs.length:0;let i=0,score=0,combo=0,maxc=0,right=0,hearts=o.hearts||0,ended=false,tLeft=o.secs||0,paused=false,timer=null,newStar=0,q=null;
+  if(o.secs)timer=setInterval(()=>{if(paused||ended)return;tLeft-=.25;const el=$("#qgt");if(el)el.textContent=Math.max(0,Math.ceil(tLeft));if(tLeft<=0)end(false,true)},250);
+  const stop=()=>{ended=true;clearInterval(timer)};
+  const top=()=>`<div class="qgtop"><span>${o.secs?`⏱️ <b id="qgt">${Math.ceil(tLeft)}</b>초`:`${Math.min(i+1,total)} / ${total}`}</span>${o.hearts?`<span class="qghp">${"❤️".repeat(Math.max(0,hearts))}${"🤍".repeat(o.hearts-Math.max(0,hearts))}</span>`:""}<span>⭐ <b>${score}</b>점</span></div>${combo>=2?`<div class="qgcombo">🔥 ${combo} 콤보!</div>`:""}`;
+  function show(){if(ended)return;q=o.qs?o.qs[i]:o.gen();if(!q)return end();paused=false;
+    app.innerHTML=hdr(o.title)+`<div class="card qg">${top()}<div class="prompt qgp">${q.prompt}</div><div class="opts qgo">${q.opts.map((x,k)=>`<button class="opt" type="button" data-k="${k}" disabled>${x}</button>`).join("")}</div><div id="qgfb"></div></div>`;
+    $("#back").onclick=()=>{stop();c.hub()};
+    const bs=[...app.querySelectorAll(".qgo .opt")];setTimeout(()=>{if(!ended)bs.forEach(b=>b.disabled=false)},900);bs.forEach(b=>b.onclick=()=>pick(+b.dataset.k,bs))}
+  function pick(k,bs){if(ended)return;paused=true;bs.forEach(b=>b.disabled=true);const ok=k===q.ans;bs[q.ans].classList.add("ok");if(!ok)bs[k].classList.add("no");qgTone(ok);
+    const tg=q.so||q.sk;let star=false,pts=0;if(tg){const was=c.mast(tg);c.mark(tg,ok);if(!was&&c.mast(tg)){star=true;newStar++}}
+    if(ok){right++;combo++;maxc=Math.max(maxc,combo);pts=10+Math.min(combo-1,5)*2;score+=pts}else{combo=0;if(o.hearts)hearts--;if(o.secs)tLeft=Math.max(0,tLeft-3)}
+    i++;const w=tg?c.of(tg):null,last=(o.hearts&&hearts<=0)||(o.qs&&i>=total),cheer=["정답! 👏","맞았어! ✨","최고야! 🌟","척척박사! 🎉"][Math.floor(Math.random()*4)];
+    const tp=app.querySelector(".qgtop");if(tp)tp.outerHTML=top().replace(/<div class="qgcombo">[\s\S]*$/,"");
+    $("#qgfb").innerHTML=`<div class="qgfb ${ok?"ok":"no"}"><b>${ok?cheer:`아쉬워! 정답은 「${q.opts[q.ans]}」`}</b>${ok?` <span class="pill">+${pts}${combo>=2?` 🔥${combo}`:""}</span>`:o.hearts?` <span class="pill">❤️ -1</span>`:o.secs?` <span class="pill">⏱️ -3초</span>`:""}${star?`<p>⭐ <b>${tg}</b> 카드를 모았어!</p>`:""}
+      ${w?`<div class="qgcard"><b>${w.t}</b>${w.h?` <small class="muted">${w.h}</small>`:""}<br>${w.m}<br><small class="muted">예) ${w.e}</small></div>`:q.exp?`<div class="qgcard">${q.exp}</div>`:""}
+      <button class="big" id="qgn" type="button">${last?"결과 보기 🏁":"다음 ▶"}</button></div>`;
+    save();$("#qgn").onclick=()=>last?end(o.hearts&&hearts<=0):show();setTimeout(()=>{const b=$("#qgn");if(b)b.scrollIntoView({behavior:"smooth",block:"nearest"})},50)}
+  function end(over,timeUp){if(ended)return;stop();const r={score,right,maxc,over:!!over,newStar,total},rec=(o.onEnd&&o.onEnd(r))||{};
+    app.innerHTML=hdr(o.title)+`<div class="card qgend"><div class="bigem">${over?"💔":timeUp?"⏱️":total&&right===total?"🏆":"🎉"}</div><h2>${over?"하트가 다 떨어졌어!":timeUp?"시간 끝!":"게임 끝!"}</h2>
+      <p class="qgsc">⭐ ${score}점</p><p>맞힌 문제 ${right}개 · 최고 콤보 🔥${maxc}${newStar?` · 새 ⭐카드 ${newStar}장`:""}</p>${rec.msg||""}
+      <div class="btns2"><button class="big" id="qga" type="button">🔄 다시 하기</button><button class="big alt" id="qgh" type="button">${c.em} 퀴즈 홈</button></div></div>`;
+    $("#back").onclick=home;$("#qga").onclick=o.again;$("#qgh").onclick=c.hub;if(!over&&right>=Math.max(1,total-1))gemShower(1)}
+  show()}
+function qgToday(c){const ws=qgPick(c,10),qs=ws.map(w=>c.Q(w,c.seen(w.t)?Math.floor(Math.random()*3):0)),why=shuffle([...new Set(ws.map(w=>w.u))].flatMap(u=>c.why(u)));if(why.length&&qs.length>=10)qs[qs.length-1]=why[0];
+  qgame({c,title:`${c.em} 오늘의 ${c.nm} 퀴즈`,qs,hearts:3,again:()=>qgToday(c),onEnd:r=>{const s=c.init();let msg="";
+    if(!r.over){if(!doneToday(c.key)){markDone(c.key);addXP(20);msg+=`<p class="pill">✓ 오늘의 ${c.nm} 완료!</p>`}if(r.right===r.total){S.gems=(S.gems||0)+1;msg+=`<p>💯 만점! 💎+1</p>`}}
+    else msg=`<p class="muted">하트를 지키며 10문제를 끝까지 풀면 오늘의 ${c.nm} 완료! 한 번 더?</p>`;
+    const pb=s.hi||0;s.hi=Math.max(pb,r.score);msg+=r.score>pb&&pb?`<p class="pill">🏆 최고 점수 갱신! ${r.score}점</p>`:`<p class="muted">최고 점수 ${s.hi}점</p>`;save();return{msg}}})}
+function qgSpeed(c){const A=c.ALL(),seen=A.filter(x=>c.seen(x.t)),base=seen.length>=8?seen:qgPick(c,12);let last=null;
+  qgame({c,title:`⚡ ${c.nm} 스피드 60초`,secs:60,gen:()=>{let w;do{w=base[Math.floor(Math.random()*base.length)]}while(w===last&&base.length>1);last=w;return c.Q(w,Math.floor(Math.random()*3))},again:()=>qgSpeed(c),
+    onEnd:r=>{const s=c.init(),pb=s.spd||0;s.spd=Math.max(pb,r.score);let msg=r.score>pb?`<p class="pill">🏆 새 기록! ${r.score}점${pb?` (전 기록 ${pb}점)`:""}</p>`:`<p class="muted">최고 기록 ${s.spd}점 · 틀리면 3초가 줄어요</p>`;
+      if(r.score>pb&&pb&&r.score>=100){S.gems=(S.gems||0)+1;msg+="<p>💎+1</p>"}addXP(5);save();return{msg}}})}
+function qgTopic(c,u){const U=c.U().find(x=>x[0]===u),ws=shuffle(c.ws(U).map(w=>c.of(w[0]))),qs=ws.concat(shuffle(ws)).slice(0,8).map((w,i)=>c.Q(w,i%3)),why=shuffle(c.why(u)).slice(0,2);qs.push(...why);const need=Math.ceil(qs.length*.7);
+  qgame({c,title:`${U[3]} ${U[1]}`,qs,hearts:3,again:()=>qgTopic(c,u),onEnd:r=>{const s=c.init();let msg="";
+    if(!r.over&&r.right>=need){const first=!s.done[u];s.done[u]=s.done[u]||today();s.best[u]=Math.max(s.best[u]||0,r.right);if(first){S.gems=(S.gems||0)+1;msg+=`<p class="pill">🏅 ${U[1]} 도장 획득! 💎+1</p>`}if(!doneToday(c.key)){markDone(c.key);addXP(20)}}
+    else msg=`<p class="muted">${qs.length}문제 중 ${need}개 이상 맞히면 🏅도장!</p>`;save();return{msg}}})}
+function qgReview(c){const due=c.due(),pool=due.length?due:shuffle(c.ALL().filter(x=>c.seen(x.t)&&!c.mast(x.t)).map(x=>x.t)),list=shuffle(pool).slice(0,10);if(!list.length)return toast("복습할 카드가 아직 없어요. 오늘의 퀴즈부터 해 봐!");
+  qgame({c,title:`🔁 ${c.nm} 복습 게임`,qs:list.map((t,i)=>c.Q(c.of(t),i)),again:()=>qgReview(c),onEnd:r=>{revDone();let msg="";if(r.right===list.length){S.gems=(S.gems||0)+1;msg="<p>🔁 복습 만점! 💎+1</p>"}addXP(10);save();return{msg}}})}
+function qgHub(c){const s=c.init(),n=c.cnt(),A=c.ALL(),due=c.due().length,done=doneToday(c.key),isSo=c===QG.so;
+  const groups=isSo?Object.keys(SOSEM).map(g=>[g,SOSEM[g].split(" · ")[0]]):[["3~4","3~4학년"],["3~6","3~6학년"],["5~6","5~6학년"]];
+  app.innerHTML=hdr(`${c.em} ${c.nm} 퀴즈 게임`)+`<div class="card"><div class="row"><h3>⭐ 모은 카드</h3><span class="pill">${n} / ${A.length}</span></div><div class="bar"><i style="width:${n/A.length*100}%;background:${c.col}"></i></div>
+   <p class="muted">서로 다른 날 3번 맞힌 낱말은 ⭐카드가 돼요 · 🏆 최고 ${s.hi||0}점 · ⚡ 스피드 ${s.spd||0}점</p>
+   <button class="big qgbig" id="qg1" type="button">🎮 오늘의 퀴즈<small>10문제 · ❤️❤️❤️${done?" · 오늘 완료 ✓":""}</small></button>
+   <div class="btns2"><button class="big alt" id="qg2" type="button">⚡ 스피드</button><button class="big alt" id="qg3" type="button">🔁 복습 게임${due?` ${due}`:""}</button></div>
+   <button class="big alt" id="qg4" type="button">📘 카드 도감</button></div>
+   <div class="card"><h3>🗺️ 주제 골라 퀴즈</h3><p class="muted">70% 이상 맞히면 🏅도장 · 첫 도장 💎+1</p>${groups.map(([g,gt])=>{const L=c.U().filter(U=>U[2]===g);return L.length?`<p class="vsec">${gt}</p><div class="skmap">${L.map(U=>{const d=!!s.done[U[0]],m=c.ws(U).filter(w=>c.mast(w[0])).length;return `<button type="button" class="skst ${isSo?"so":""} ${d?"on":""}" data-u="${U[0]}"><span class="skem">${U[3]}</span><b>${U[1]}</b><small>${d?"🏅 ":""}⭐${m}/${c.ws(U).length}</small></button>`}).join("")}</div>`:""}).join("")}</div>`;
+  bindBack();$("#qg1").onclick=()=>qgToday(c);$("#qg2").onclick=()=>qgSpeed(c);$("#qg3").onclick=()=>qgReview(c);$("#qg4").onclick=()=>{c.dict();const b=$("#back");if(b)b.onclick=c.hub};app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>qgTopic(c,b.dataset.u))}
 
 /* 🗓️ 오늘의 코스 (하루 5칸) */
 const CNAME={ma:["🔢","수학"],ko:["📘","국어"],hist:["📜","한국사"],so:["🌏","사회"],sci:["🔬","과학"],hz:["漢","한자"],en:["🔤","영어"],rev:["📝","복습"],mem:["🧠","기억 탐험"],fr:["🤝","마음 연습"]};
 function dayIdx(){const[y,m,d]=today().split("-").map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)}
 function courseToday(){const i=dayIdx(),pickR=(arr)=>{const open=arr.filter(t=>!subjComplete(t));const L=open.length?open:arr;return L[i%L.length]};const s2=pickR(["so","sci"]);
-  return[{k:pickR(["ma","ko","hist"]),tag:subjComplete("ko")&&subjComplete("hist")?"수학 진도":"학교 공부"},{k:s2,tag:s2==="so"?"학교 진도":"탐구"},{k:dday()>=0?"hz":["hz","en"][i%2],tag:dday()>=0?"8급 시험 준비":"언어"},{k:"rev",tag:"복습"},{k:"fr",tag:new Date().getDay()===1||(showD()>=0&&showD()<=2)?(showD()>=0&&showD()<=2?"발표회 준비":"뮤지컬 날"):"말 연습 · 매일"}]}
+  return[{k:pickR(["ma","ko","hist"]),tag:subjComplete("ko")&&subjComplete("hist")?"수학 진도":"학교 공부"},{k:s2,tag:"퀴즈 게임"},{k:dday()>=0?"hz":["hz","en"][i%2],tag:dday()>=0?"8급 시험 준비":"언어"},{k:"rev",tag:"복습"},{k:"fr",tag:new Date().getDay()===1||(showD()>=0&&showD()<=2)?(showD()>=0&&showD()<=2?"발표회 준비":"뮤지컬 날"):"말 연습 · 매일"}]}
 function slotDone(k){const td=today();if(k==="rev")return !!(S.rev&&S.rev.d===td);return !!(S[k]&&S[k].last===td)}
 function revDone(){const was=S.rev&&S.rev.d===today();S.rev={d:today()};save();checkGem();if(!was)courseToast()}
-function slotSub(k){if(k==="so"){soInit();const n=SOU.find(U=>!S.so.done[U[0]]);return n?`${n[1]}${n[2]==="6-2"?" · 학교 진도":""}`:"복습"}
-  if(k==="sci"){skInit();const n=SKU.find(U=>!S.sk.done[U[0]]);return n?`개념어 · ${n[1]}`:"태양계 탐험"}
+function sciDone(){const s=sciInit();return s.built&&s.lv>=SCI.length}
+function slotSub(k){if(k==="so")return "🎮 오늘의 퀴즈 10문제";
+  if(k==="sci")return sciDone()?"🎮 오늘의 퀴즈 10문제":"태양계 탐험";
   if(k==="rev"){const w=wrongPool().length;const c=soDue().length+skDue().length+kwDue().length;return w?`오답 ${Math.min(5,w)}개만 풀면 완료! (남은 ${w}개)`:c?`개념어 복습 ${c}개`:"복습할 게 없으면 눌러서 바로 통과"}
   if(k==="ma"){maInit();const nx=Object.entries(MTRK).find(([kk,v])=>(kk!=="mid"||midOpen())&&(S.ma.t[kk]||0)<v.list.length);return nx?`${nx[1].n} 다음 단계`:"복습"}if(k==="hz"&&dday()>=0)return `시험 D-${dday()} · 퀴즈나 실전 도전`;if(k==="ko")return "글냥이와 탐험";if(k==="hist")return "선애의 이야기";if(k==="hz")return "8급 합격 작전";if(k==="en")return "파닉스 · 장면 영어";if(k==="mem")return "작업 기억 게임";if(k==="fr"){const n=frNext();return `${FRCAT[n[1]]} · ${frWho(n[2])[0]}`}return ""}
-function slotGo(k){if(k==="rev")return revSlot();if(k==="so")return soc();if(k==="fr")return frRun(frNext()[0]);({hist,hz,en,mem,ko,ma,sci})[k]()}
+function slotGo(k){if(k==="rev")return revSlot();if(k==="so")return qgToday(QG.so);if(k==="sci"&&sciDone())return qgToday(QG.sk);if(k==="fr")return frRun(frNext()[0]);({hist,hz,en,mem,ko,ma,sci})[k]()}
 function revSlot(){if(wrongPool().length)return wrongReview();if(soDue().length)return soReview();if(skDue().length)return skReview();if(kwDue().length)return kwReview(()=>{revDone();home()});
   const seenSo=SOALL.some(x=>soSeen(x.t)&&!soMast(x.t)),seenSk=SKALL.some(x=>skSeen(x.t)&&!skMast(x.t));if(seenSo)return soReview();if(seenSk)return skReview();
   revDone();popup(`<div class="bigem">🌟</div><h2>복습할 게 하나도 없어!</h2><p>틀린 문제도, 다시 볼 개념어도 없어요. 오늘 복습 칸은 통과 ✓</p>`)}
@@ -4646,7 +4687,7 @@ function hzExamRun(){const qs=hzExamQs(),ans=Array(qs.length).fill(-1),end=Date.
 const SHOW=new Date(2026,10,9);function showD(){const t=new Date();t.setHours(0,0,0,0);return Math.round((SHOW-t)/864e5)}
 
 function sciHub(){const s=sciInit(),done=doneToday("sci");
-  app.innerHTML=hdr("🔭 과학 탐험")+`<button class="card petlink" id="skgo" type="button"><span class="petem">🔬</span><div><h3>과학 개념어 탐험 · ⭐${skCount()}/${SKALL.length}</h3><p class="muted">초등 3~6학년 과학 전 영역 개념어 도장깨기${skDue().length?` · 복습 ${skDue().length}개`:""}</p></div></button><div class="card"><h3>🪐 우리 태양계</h3><div class="prow">${PLANETS.map(p=>`<button type="button" class="pbtn" data-p="${p[1]}">${planetBall(p,Math.max(18,p[3]*.4))}<small>${p[0]}</small></button>`).join("")}</div><p class="muted">행성을 누르면 영어 이름을 들려줘요.</p><div class="btns2"><button class="big alt" id="rv" type="button">🔁 행성 다시 만나기</button><button class="big alt" id="qz" type="button">🪐 태양계 퀴즈</button></div></div>
+  app.innerHTML=hdr("🔭 과학 탐험")+`<button class="card petlink" id="skgo" type="button"><span class="petem">🔬</span><div><h3>🎮 과학 퀴즈 게임 · ⭐${skCount()}/${SKALL.length}</h3><p class="muted">오늘의 퀴즈 · 스피드 60초 · 주제 퀴즈${skDue().length?` · 복습 ${skDue().length}개`:""}</p></div></button><div class="card"><h3>🪐 우리 태양계</h3><div class="prow">${PLANETS.map(p=>`<button type="button" class="pbtn" data-p="${p[1]}">${planetBall(p,Math.max(18,p[3]*.4))}<small>${p[0]}</small></button>`).join("")}</div><p class="muted">행성을 누르면 영어 이름을 들려줘요.</p><div class="btns2"><button class="big alt" id="rv" type="button">🔁 행성 다시 만나기</button><button class="big alt" id="qz" type="button">🪐 태양계 퀴즈</button></div></div>
   <div class="card"><div class="row"><h3>🚀 과학 단계 올리기</h3><span class="pill">${Math.min(s.lv,SCI.length)} / ${SCI.length}</span></div><div class="bar"><i style="width:${s.lv/SCI.length*100}%;background:#F2A516"></i></div>
    <ul class="tricks">${SCI.map((L,i)=>`<li class="${i<s.lv?"ok":""}">${i<s.lv?"⭐":i===s.lv?"▶️":"🔒"} ${i+1}단계 · ${L.t}${i<s.lv?` <button type="button" class="tc" data-re="${i}">다시</button>`:""}</li>`).join("")}</ul>
    ${s.lv<SCI.length?`<button class="big" id="go" type="button" ${done?"disabled":""}>${done?"오늘 과학 완료! 내일 다음 단계":`${s.lv+1}단계 시작: ${SCI[s.lv].t}`}</button>`:`<p class="pill">🌟 과학 단계 모두 완료!</p>`}</div>
@@ -4678,8 +4719,8 @@ function progRows(){maInit();sciInit();koInit();const r=[],pc=(a,b)=>`${Math.min
   r.push(["📘 국어",pc(S.ko.n,KO.length),S.ko.n<KO.length?KO[S.ko.n].t:"복습 단계"]);
   Object.entries(MTRK).forEach(([k,t])=>{if(k==="mid"&&!midOpen())return;const p=S.ma.t[k];r.push([t.n.replace(" 도장깨기",""),pc(p,t.list.length),p<t.list.length?mtTitle(t.list[p]):"완료"])});
   r.push(["🪐 과학",S.sci.built?pc(S.sci.lv,SCI.length):`조립 ${Math.max(0,S.sci.step-1)}/8`,S.sci.built?(S.sci.lv<SCI.length?SCI[S.sci.lv].t:"완료"):"태양계 조립 중"]);
-  soInit();{const nx=SOU.find(U=>!S.so.done[U[0]]);r.push(["🌏 사회",`${Object.keys(S.so.done).length}/${SOU.length} 단원 · ⭐${soCount()}`,nx?`${SOSEM[nx[2]].split(" · ")[0]} ${nx[1]}`:"완료"])}
-  {const nk=SKU.find(U=>!skInit().done[U[0]]);r.push(["🔬 과학 개념어",`${Object.keys(skInit().done).length}/${SKU.length} 단원 · ⭐${skCount()}`,nk?`${nk[2]}학년 ${nk[1]}`:"완료"])}
+  soInit();r.push(["🌏 사회 퀴즈",`⭐카드 ${soCount()}/${SOALL.length} · 🏅도장 ${Object.keys(S.so.done).length}/${SOU.length}`,`최고 ${S.so.hi||0}점 · 스피드 ${S.so.spd||0}점`]);
+  r.push(["🔬 과학 퀴즈",`⭐카드 ${skCount()}/${SKALL.length} · 🏅도장 ${Object.keys(skInit().done).length}/${SKU.length}`,`최고 ${S.sk.hi||0}점 · 스피드 ${S.sk.spd||0}점`]);
   r.push(["📗 개념어",`${kwCount()}/${KW.length} 마스터`,`익히는 중인 말 ${Object.entries(kwInit().w).filter(([t,v])=>v.unk&&!kwMastered(t)).length}개`]);
   return r}
 function weekStats(){const[a,b]=weekRange(),ev=(S.ev||[]).filter(e=>e[0]>=a&&e[0]<=b),cnt={};ev.forEach(e=>cnt[e[1]]=(cnt[e[1]]||0)+1);const days=(S.days||[]).filter(d=>d>=a&&d<=b).length,gemDays=(S.gemDays||[]).filter(d=>d>=a&&d<=b).length;return{a,b,cnt,total:ev.length,days,gemDays}}
