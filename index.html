@@ -777,7 +777,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.19";
+const VQVER="Victoria Quest v10.20";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -2056,14 +2056,14 @@ function joyCanvas(key,im,col){if(JOYC[key])return JOYC[key];const cv=document.c
     x.putImageData(d,0,0)}
   JOYC[key]=cv;return cv}
 function joyDress(){const V=vroomInit(),d=VDRESS.find(x=>x[0]===(V.dress||"school"))||VDRESS[0];return d}
-/* 👧 단짝 친구 해나 (원장님이 주신 원본 그림 3벌 — 날마다 옷이 바뀜. 누르면 깡충!) */
-const HANA_LOOK=["hana_a.webp","hana_b.webp","hana_c.webp"],HANA_AR={"hana_a.webp":246/720,"hana_b.webp":293/720,"hana_c.webp":253/720,"hana_jump.webp":333/720};
+/* 👧 단짝 친구 해나 — 새 해나(12/05 원장님 파일: 03_해나/해나_대표_새해나). 날마다 모습이 바뀌고, 누르면 손 들고 깡충! */
+const HANA_LOOK=["hn_a.webp","hn_think.webp"],HANA_AR={"hn_a.webp":479/900,"hn_think.webp":528/900,"hn_hand.webp":575/900};
 function hanaMesh(name){const g=new THREE.Group();g.name=name||"friend_hana";const H=2.05,mat=new THREE.SpriteMaterial({transparent:true,alphaTest:.1,depthWrite:true}),sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.visible=false;g.add(sp);
   const look=HANA_LOOK[dayIdx()%HANA_LOOK.length],tx={};const load=src=>tx[src]||(tx[src]=new Promise(r=>{const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.encoding=THREE.LinearEncoding;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;r(t)};im.onerror=()=>r(null);im.src=src}));
   const use=src=>load(src).then(t=>{if(!t)return;mat.map=t;mat.needsUpdate=true;sp.scale.set(H*HANA_AR[src],H,1);sp.visible=true});use(look);
   {const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign("해나","#8F6BF2"),depthTest:false}));tag.scale.set(.75,.19,1);tag.position.set(0,H+.25,0);g.add(tag)}
   const sh=new THREE.Mesh(new THREE.CircleGeometry(.3,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.13,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
-  let jt=0,lt=null;g.userData.jump=()=>{jt=1.4;use("hana_jump.webp")};
+  let jt=0,lt=null;g.userData.jump=()=>{jt=1.4;use("hn_hand.webp")};
   g.userData.tick=t=>{const dt=lt===null?0:Math.min(.1,t-lt);lt=t;if(jt>0){jt-=dt;const k=Math.max(0,jt);sp.position.y=Math.abs(Math.sin((1.4-k)*Math.PI*1.4))*.35;if(jt<=0){sp.position.y=0;use(look)}}};
   return g}
 const HANA_LINES=()=>{const n=Object.keys(skInit().done).length+Object.keys(soInit().done).length;return["Victoria 안녕! 💜 오늘도 같이 놀자!","나 오늘 관찰 일기 썼어. 너도 써 볼래? 📓","네가 웃으면 나도 기분이 좋아져 😊","우리 퀴즈 대결할래? 누가 더 많이 맞히나! 🎮","책 읽다가 궁금한 게 생겼어. 같이 생각해 볼래? 🤔",n?`도장을 ${n}개나 모았구나! 멋지다 🏅`:"오늘 공부 끝나면 같이 놀자!","Victoria는 내 단짝이야 💕"]};
