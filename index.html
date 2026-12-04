@@ -780,7 +780,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.30";
+const VQVER="Victoria Quest v10.31";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -2810,8 +2810,9 @@ function hanaMenu(o,say){try{hanaTalk(o,say)}catch(e){}const H=hanaInit();setTim
 /* ===== v10.22 마을을 걸어 다니는 친구들 · 인사하기 · 우리 집 홈파티 ===== */
 const TOWNF={sora:[-9.2,-6.6,.9],sian:[-2.4,-.2,.95],doyun:[.6,3.6,-.05],yujin:[5.4,8.6,.9]};
 const TFIMG={sora:["sr_a.webp","sr_hand.webp",600/900,600/900],doyun:["jl_a.webp","jl_hand.webp",352/900,398/900],yujin:["yj_a.webp","yj_a.webp",414/900,414/900],sian:["sn_a.webp","sn_a.webp",600/900,600/900]};
+const TFW={sora:"sw",doyun:"lw",yujin:"yw",sian:"nw"};
 function tfMesh(k,still){const w=FRN[k],g=new THREE.Group();g.name="tf_"+k;
-  if(TFIMG[k]){const I=TFIMG[k],H=1.85,ld=src=>new Promise(r=>{const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.encoding=THREE.LinearEncoding;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;r(t)};im.onerror=()=>r(null);im.src=src}),mat=new THREE.SpriteMaterial({transparent:true,alphaTest:.1,depthWrite:true}),sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(H*I[2],H,1);sp.visible=false;g.add(sp);const T={};const use=i=>(T[i]||(T[i]=ld(I[i]))).then(t=>{if(t){mat.map=t;mat.needsUpdate=true;sp.scale.set(H*I[2+i],H,1);sp.visible=true}});use(0);
+  if(TFIMG[k]){const I=TFIMG[k],H=1.85,ld=src=>new Promise(r=>{const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.encoding=THREE.LinearEncoding;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;r(t)};im.onerror=()=>r(null);im.src=src}),mat=new THREE.SpriteMaterial({transparent:true,alphaTest:.1,depthWrite:true}),sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(H*I[2],H,1);sp.visible=false;g.add(sp);const T={};let cur="";const use=i=>{if(cur==="b"+i)return;cur="b"+i;(T[i]||(T[i]=ld(I[i]))).then(t=>{if(t&&cur==="b"+i){mat.map=t;mat.needsUpdate=true;sp.scale.set(H*I[2+i],H,1);sp.visible=true}})};use(0);const P=TFW[k],showK=(key,fl)=>{const c=key+fl;if(cur===c)return;cur=c;njTex(key).then(t=>{if(t&&cur===c){mat.map=t;mat.needsUpdate=true;sp.scale.set(H*t.userData.ar*fl,H,1);sp.visible=true}})};if(P&&!still)["f1","f2","s1","hug"].forEach(x=>njTex(P+"_"+x));
     const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign(nmOf(k),"#E8457A"),depthTest:true,alphaTest:.05}));tag.scale.set(.56,.14,1);tag.position.set(0,H+.12,0);g.add(tag);
     const sh=new THREE.Mesh(new THREE.CircleGeometry(.3,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.13,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
     const R=TOWNF[k]||[0,0,0];let stop=0,lt=null,tt=Math.random()*40,dest=R[0]+Math.random()*(R[1]-R[0]),run=false,rest=Math.random()*2,act=null,fx=[];g.userData.stop=()=>{stop=4;use(1)};
@@ -2823,19 +2824,19 @@ function tfMesh(k,still){const w=FRN[k],g=new THREE.Group();g.name="tf_"+k;
       for(let q=fx.length-1;q>=0;q--){const h=fx[q];h.userData.a+=dt;h.position.y+=dt*.55;h.material.opacity=Math.max(0,1-h.userData.a/1.6);if(h.userData.a>1.6){g.remove(h);fx.splice(q,1)}}
       if(still){sp.scale.y=H*(1+Math.sin(t*1.6)*.008);return}
       if(act){act.t+=dt;const A=act;
-        if(A.t<.7){const u=A.t/.7,e=u*u*(3-2*u);g.position.lerpVectors(A.from,A.to,e);sp.position.y=Math.abs(Math.sin(A.t*14))*.07;mat.rotation=Math.sin(A.t*14)*.05}
-        else if(A.t<3.1){g.position.copy(A.to);if(A.type==="hug"){mat.rotation=-A.side*.13*Math.min(1,(A.t-.7)*4);sp.position.y=Math.sin((A.t-.7)*3)*.015;if(A.t-.7>A.n*.35){A.n++;emo(["💗","💕","💖"][A.n%3],(Math.random()-.5)*.5+A.side*.25)}}
+        if(A.t<.7){if(P)showK(P+"_f"+(1+Math.floor(A.t*7)%2),1);const u=A.t/.7,e=u*u*(3-2*u);g.position.lerpVectors(A.from,A.to,e);sp.position.y=Math.abs(Math.sin(A.t*14))*.07;mat.rotation=Math.sin(A.t*14)*.05}
+        else if(A.t<3.1){g.position.copy(A.to);if(A.type==="hug"){if(P)showK(P+"_hug",1);mat.rotation=P?0:-A.side*.13*Math.min(1,(A.t-.7)*4);sp.position.y=Math.sin((A.t-.7)*3)*.015;if(A.t-.7>A.n*.35){A.n++;emo(["💗","💕","💖"][A.n%3],(Math.random()-.5)*.5+A.side*.25)}}
           else{mat.rotation=Math.sin(A.t*9)*.06;sp.position.y=Math.abs(Math.sin((A.t-.7)*5.2))*.32;if(A.t-.7>A.n*.4){A.n++;emo(["⭐","✨","👏"][A.n%3],(Math.random()-.5)*.9)}}}
-        else if(A.t<3.9){const u=(A.t-3.1)/.8,e=u*u*(3-2*u);g.position.lerpVectors(A.to,A.from,e);mat.rotation=Math.sin(A.t*14)*.05;sp.position.y=Math.abs(Math.sin(A.t*14))*.06;if(A.sign){g.remove(A.sign);A.sign=null}}
+        else if(A.t<3.9){if(P)showK(P+"_f"+(1+Math.floor(A.t*7)%2),1);const u=(A.t-3.1)/.8,e=u*u*(3-2*u);g.position.lerpVectors(A.to,A.from,e);mat.rotation=Math.sin(A.t*14)*.05;sp.position.y=Math.abs(Math.sin(A.t*14))*.06;if(A.sign){g.remove(A.sign);A.sign=null}}
         else{g.position.copy(A.from);mat.rotation=0;sp.position.y=0;use(0);act=null;rest=1.5;tag.visible=true}
         return}
       if(stop>0){stop-=dt;mat.rotation*=.8;sp.position.y=Math.abs(Math.sin(t*6))*.12;if(stop<=0){sp.position.y=0;use(0)}return}
       tt+=dt;
-      if(rest>0){rest-=dt;mat.rotation*=.85;sp.position.y*=.8;sp.scale.y=H*(1+Math.sin(t*1.6)*.008);if(rest<=0){dest=R[0]+Math.random()*(R[1]-R[0]);run=Math.random()<.25;tt=0}return}
+      if(rest>0){use(0);rest-=dt;mat.rotation*=.85;sp.position.y*=.8;sp.scale.y=H*(1+Math.sin(t*1.6)*.008);if(rest<=0){dest=R[0]+Math.random()*(R[1]-R[0]);run=Math.random()<.25;tt=0}return}
       const p=g.position,d=dest-p.x,v=run?1.25:.5,f=run?11:7.5,ease=Math.min(1,tt*2.5,Math.abs(d)*3+.25);
       if(Math.abs(d)<.03){rest=1.6+Math.random()*3;return}
       p.x+=Math.sign(d)*Math.min(Math.abs(d),v*ease*dt);p.z=R[2];
-      sp.position.y=Math.abs(Math.sin(tt*f))*(run?.11:.05)*ease;mat.rotation=(Math.sin(tt*f)*(run?.07:.04)-Math.sign(d)*(run?.07:.02))*ease};
+      if(P){const cam=H3&&H3.cam;let sd=0;if(cam){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);if(Math.abs(r.x)>.55)sd=Math.sign(d)*Math.sign(r.x)}const fi=1+Math.floor(tt*f/Math.PI)%2;if(sd)showK(fi===1?P+"_s1":P+"_f1",fi===1?sd:1),showK(P+"_s1",sd);else showK(P+"_f"+fi,1);sp.position.y=Math.abs(Math.sin(tt*f))*(run?.07:.03)*ease;mat.rotation=(Math.sin(tt*f)*.012-Math.sign(d)*(run?.05:0))*ease}else{sp.position.y=Math.abs(Math.sin(tt*f))*(run?.11:.05)*ease;mat.rotation=(Math.sin(tt*f)*(run?.07:.04)-Math.sign(d)*(run?.07:.02))*ease}};
     if(!still){g.position.set(dest,.07,R[2]);g.userData.tick(0)}return g}const c=document.createElement("canvas");c.width=256;c.height=256;const x=c.getContext("2d");x.fillStyle=w[2];x.beginPath();x.arc(128,128,118,0,7);x.fill();x.lineWidth=10;x.strokeStyle="#fff";x.stroke();x.font="150px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(w[1],128,140);
   const t=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.1}));sp.center.set(.5,0);sp.scale.set(1.05,1.05,1);sp.position.y=.25;g.add(sp);
   const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign(nmOf(k),"#E8457A"),depthTest:false}));tag.scale.set(.75,.19,1);tag.position.set(0,1.55,0);g.add(tag);
