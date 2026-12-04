@@ -776,7 +776,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.17";
+const VQVER="Victoria Quest v10.18";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -2317,9 +2317,9 @@ function bindVroom(){app.querySelectorAll(".rmtabs [data-rm]").forEach(b=>b.oncl
 
 let H3MODE="house";
 /* 🗺️ 빅토리아 마을 = 용산구 이촌1동 (12/05 원장님 지도 캡처 + OpenStreetMap 좌표). 북쪽 철길, 가운데 이촌로, 남쪽 강변북로·한강공원·한강 */
-const TPRI=["home","school","acad","bakery","station","star","ice","police","fire","church","museum","hpark"];
-const TOWN={police:{n:"🚓 경찰(치안센터)",p:[-11,-2],door:[-11,-.4]},pet:{n:"🐾 펫샵",p:[-8.4,-2],door:[-8.4,-.4]},home:{n:"🏠 우리 집(한가람)",p:[-5.6,-2.2],door:[-5.6,-.4]},park:{n:"🌳 꿈나무어린이공원",p:[-3.4,-4.4],door:[-4.3,-.4]},ice:{n:"🍦 벤슨",p:[-3,-2],door:[-3,-.4]},bakery:{n:"🥐 파리크라상",p:[-.4,-2],door:[-.4,-.4]},school:{n:"🎒 신용산초등학교",p:[2.4,-2.2],door:[2.4,-.4]},lib:{n:"📚 도서관",p:[5.3,-2],door:[5.3,-.4]},fhouse:{n:"🏡 친구 집",p:[8,-2],door:[8,-.4]},fire:{n:"🚒 소방서",p:[10.8,-2],door:[10.8,-.4]},
- rest:{n:"🍝 식당",p:[-10.6,3],door:[-10.6,1.3]},beauty:{n:"💄 뷰티샵",p:[-8,3],door:[-8,1.3]},star:{n:"☕ 스타벅스",p:[-5.4,3],door:[-5.4,1.3]},acad:{n:"🏫 주니어솔로몬",p:[-2.9,3],door:[-2.9,1.3]},market:{n:"🛒 시장",p:[-.3,3],door:[-.3,1.3]},mall:{n:"🏬 시내",p:[4.7,3],door:[4.7,1.3]},wed:{n:"💒 웨딩홀",p:[7.2,3],door:[7.2,1.3]},play:{n:"🛝 놀이터",p:[9.6,3.2],door:[9.6,1.3]},church:{n:"⛪ 온누리교회",p:[12,3.4],door:[12,1.3]},
+const TPRI=["home","school","acad","bakery","station","chungsin","star","ice","br","police","fire","church","museum","hpark"];
+const TOWN={police:{n:"🚓 경찰(치안센터)",p:[-11,-2],door:[-11,-.4]},pet:{n:"🐾 펫샵",p:[-9.6,-4.7],door:[-9.6,-.4]},chungsin:{n:"⛪ 충신교회",p:[-7.9,-2],door:[-7.9,-.4]},home:{n:"🏠 우리 집(한가람)",p:[-5.6,-2.2],door:[-5.6,-.4]},park:{n:"🌳 꿈나무어린이공원",p:[-3.4,-4.4],door:[-4.3,-.4]},ice:{n:"🍦 벤슨",p:[-3,-2],door:[-3,-.4]},bakery:{n:"🥐 파리크라상",p:[-.4,-2],door:[-.4,-.4]},school:{n:"🎒 신용산초등학교",p:[2.4,-2.2],door:[2.4,-.4]},lib:{n:"📚 도서관",p:[5.3,-2],door:[5.3,-.4]},fhouse:{n:"🏡 친구 집",p:[8,-2],door:[8,-.4]},fire:{n:"🚒 소방서",p:[10.8,-2],door:[10.8,-.4]},
+ rest:{n:"🍝 식당",p:[-10.6,3],door:[-10.6,1.3]},beauty:{n:"💄 뷰티샵",p:[-8,3],door:[-8,1.3]},star:{n:"☕ 스타벅스",p:[-5.4,3],door:[-5.4,1.3]},acad:{n:"🏫 주니어솔로몬",p:[-2.9,3],door:[-2.9,1.3]},market:{n:"🛒 시장",p:[-.3,3],door:[-.3,1.3]},br:{n:"🍦 배스킨라빈스",p:[2.2,3],door:[2.2,1.3]},mall:{n:"🏬 시내",p:[4.7,3],door:[4.7,1.3]},wed:{n:"💒 웨딩홀",p:[7.2,3],door:[7.2,1.3]},play:{n:"🛝 놀이터",p:[9.6,3.2],door:[9.6,1.3]},church:{n:"⛪ 온누리교회",p:[12,3.4],door:[12,1.3]},
  station:{n:"🚉 이촌역",p:[-.7,-4.6],door:[-.7,-.4]},museum:{n:"🏛️ 국립중앙박물관",p:[6.6,-7.4],door:[6.6,-.4]},hpark:{n:"🌊 이촌한강공원",p:[-1,8.6],door:[-1,7.9]}};
 function buildTown(){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight("#FFF8F0","#F5D9C8",.66));const sun=new THREE.DirectionalLight("#FFF3E0",.72);sun.position.set(6,11,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);const c2=sun.shadow.camera;c2.left=-16;c2.right=16;c2.top=14;c2.bottom=-14;sun.shadow.mapSize.set(2048,2048);sc.add(sun);
   /* 땅·철길·이촌로·강변북로·한강공원·한강 */
@@ -2351,9 +2351,12 @@ function buildTown(){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight
   put("station",grp(at(rb(2.2,1,1.4,"#E8F0FA",.06),0,.5,0),at(rb(2.4,.15,1.6,"#2F7BFF",.03),0,1.05,0),at(cyl(.26,.26,.06,"#2F7BFF",20).rotateX(Math.PI/2),0,.62,.72),at(rb(.6,.7,.05,"#6B7A8F",.02),.6,.35,.72)));
   put("museum",grp(at(rb(6,1.4,2.2,"#F4EFE6",.06),0,.7,0),at(rb(6.4,.2,2.6,"#C9B79C",.04),0,1.5,0),at(rb(1.4,1.3,.1,"#9C8B72",.02),0,.65,1.12),...[-2.4,-1.6,1.6,2.4].map(x=>at(cyl(.12,.12,1.3,"#FFFFFF",10),x,.65,1.2))));
   put("hpark",grp(...[-3,-1.5,1.5,3].map(x=>at(grp(at(cyl(.1,.13,.7,"#B5814A",8),0,.35,0),at(sph(.5,"#7ED36A"),0,1,0)),x,0,-.3)),at(rb(.9,.3,.3,"#C98B52",.02),0,.15,.2),at(cyl(.4,.4,.05,"#FFD54A",16),2.2,.03,.5)));
+  put("br",grp(at(rb(2.2,1.6,1.9,"#FFF0F6",.08),0,.8,0),at(rb(2.4,.22,2.1,"#E8457A",.04),0,1.7,0),at(cone(.22,.5,"#E9B98C",10).rotateX(Math.PI),0,2.05,.3),at(sph(.24,"#FF9EC4"),0,2.4,.3),at(rb(.6,.9,.06,"#B5486E",.03),0,.45,.96)),Math.PI);
+  put("chungsin",grp(at(rb(1.9,1.5,1.8,"#FBF8F2",.06),0,.75,0),at(cone(1.35,.9,"#8B5A3C",4).rotateY(Math.PI/4),0,1.95,0),at(rb(.5,1.4,.5,"#FBF8F2",.04),.55,1.6,.4),at(rb(.07,.5,.07,"#D4AF37",.01),.55,2.55,.4),at(rb(.3,.07,.07,"#D4AF37",.01),.55,2.65,.4),at(rb(.5,.75,.05,"#8B5A3C",.02),0,.38,.92),
+    at(rb(1.1,.06,.45,"#2F7BFF",.02),-.1,1.05,1.35),at(rb(.06,1,.06,"#6B7A8F",.01),-.6,.52,1.5),at(rb(.06,1,.06,"#6B7A8F",.01),.4,.52,1.5),at(rb(1,.35,.04,"#DDEBFF",.01),-.1,.6,1.2),at(cyl(.16,.16,.04,"#2F7BFF",16).rotateX(Math.PI/2),.75,1.15,1.5),at(rb(.04,.9,.04,"#6B7A8F",.01),.75,.6,1.5)));
   put("star",grp(at(rb(2.2,1.6,1.9,"#F6F1E7",.08),0,.8,0),at(rb(2.4,.22,2.1,"#1E7B53",.04),0,1.7,0),at(cyl(.3,.3,.06,"#1E7B53",24).rotateX(Math.PI/2),0,1.25,.97),at(rb(.6,.9,.06,"#3A2E2A",.03),0,.45,.96),at(rb(.6,.45,.06,"#CFEFFF",.03),-.7,.85,.96)),Math.PI);
   put("ice",grp(at(rb(2.2,1.6,1.9,"#FFF7EC",.08),0,.8,0),at(rb(2.4,.22,2.1,"#7A4A2B",.04),0,1.7,0),at(cone(.22,.5,"#E9B98C",10).rotateX(Math.PI),0,2.05,.3),at(sph(.24,"#FF9EC4"),0,2.4,.3),at(rb(.6,.9,.06,"#5A3520",.03),0,.45,.96)));
-  [[-13,-8],[13,-8],[-13,5],[13,5],[2.2,3.4],[-13,-3.2],[13,-3.4],[-6,-8],[2,-8],[11,-8.4],[-9,5.4],[4,5.4]].forEach(([x,z],i)=>sc.add(at(grp(at(cyl(.14,.18,1,"#B5814A",10),0,.5,0),at(sph(.7,i%2?"#7ED36A":"#93DE7F"),0,1.35,0)),x,-.2,z)));
+  [[-13,-8],[13,-8],[-13,5],[13,5],[-13,-3.2],[13,-3.4],[-6,-8],[2,-8],[11,-8.4],[-9,5.4],[4,5.4]].forEach(([x,z],i)=>sc.add(at(grp(at(cyl(.14,.18,1,"#B5814A",10),0,.5,0),at(sph(.7,i%2?"#7ED36A":"#93DE7F"),0,1.35,0)),x,-.2,z)));
   for(let i=0;i<70;i++){const x=(Math.random()-.5)*26,z=7.9+Math.random()*1.4;sc.add(at(sph(.08,["#FF7AB0","#FFC93C","#FFFFFF","#B78CFF"][i%4]),x,-.1,z))}
   const clouds=[];for(let i=0;i<4;i++){const c=grp(sph(.8,"#FFFFFF"),at(sph(.6,"#FFFFFF"),.8,-.1,0));c.position.set(-12+i*7,8,-10+i*3);sc.add(c);clouds.push(c)}
   const vic=joyMesh();vic.position.set(-5.6,.07,.5);vic.scale.setScalar(1.1);sc.add(vic);
@@ -2770,6 +2773,7 @@ function lifeHub(){const L=lifeInit();app.innerHTML=hdr("🌈 척척 생활왕")
 /* 🥖 마을 빵집: 엄마 심부름 → 고르기 → 모두 얼마? → 지갑에서 돈 내기 → 거스름돈 맞히기 */
 const SHOPS={bakery:{nm:"🥐 파리크라상",who:"사장님",col:"#D9822B",pickT:"빵 고르기",menu:BAKE,mainN:6,sideMax:2000},
  star:{nm:"☕ 스타벅스",who:"직원",col:"#1E7B53",pickT:"메뉴 고르기",menu:[["🍫","핫초코",4500],["🥛","따뜻한 우유",3500],["🍊","오렌지 주스",4000],["🍰","조각 케이크",5000],["🍪","쿠키",3000],["🥐","크루아상",3500]],mainN:3,sideMax:3500},
+ br:{nm:"🍦 배스킨라빈스",who:"직원",col:"#E8457A",pickT:"아이스크림 고르기",menu:[["🍦","싱글 콘",3500],["🍨","싱글 컵",3500],["🍧","더블 컵",6500],["🥤","쉐이크",4500],["🍫","초콜릿 바",2000],["💧","생수",1000]],mainN:4,sideMax:2000},
  ice:{nm:"🍦 벤슨",who:"직원",col:"#7A4A2B",pickT:"아이스크림 고르기",menu:[["🍦","싱글 콘",3500],["🍨","싱글 컵",3500],["🍧","더블 컵",6500],["🥤","쉐이크",4500],["🍫","초콜릿 바",2000],["💧","생수",1000]],mainN:4,sideMax:2000}};
 function bakeryView(sk){sk=sk||"bakery";const SH=SHOPS[sk],M=SH.menu,L=lifeInit(),a=lpk(M.slice(0,SH.mainN)),b=lpk(M.filter(x=>x!==a&&x[2]<=SH.sideMax)),na=lpk([1,1,2]),tot=a[2]*na+b[2],wallet=tot<=5000?[5000,1000,1000,500,100]:[10000,5000,1000,500];
   const st={step:0,basket:{},paid:[]};
@@ -2865,7 +2869,8 @@ function safeView(k){const X=SAFEX[k],st=safeInit(k),L=SAFEQ[k];
       else msg=`<p class="muted">괜찮아! ${X.who} 선생님 말씀을 다시 보고 한 번 더!</p>`;
       s0.best=Math.max(s0.best||0,r.score);addXP(10);save();return{msg,g}}})})}}
 function townSpot(em,t,body){popup(`<div class="bigem">${em}</div><h2>${t}</h2>${body}`)}
-function townAction(k){if(k==="bakery")return bakeryView("bakery");if(k==="star")return bakeryView("star");if(k==="ice")return bakeryView("ice");
+function townAction(k){if(k==="bakery")return bakeryView("bakery");if(k==="star")return bakeryView("star");if(k==="ice")return bakeryView("ice");if(k==="br")return bakeryView("br");
+  if(k==="chungsin")return townSpot("⛪","충신교회",`<p>이촌동에 있는 교회예요. 교회 앞에 🚏 버스 정류장이 있어요. 연희가 버스에서 내리는 곳이에요.</p><p class="muted">🛡️ 버스가 완전히 멈춘 뒤 내려요 · 내릴 때 하차 벨을 미리 눌러요 · 내려서 버스 앞이나 뒤로 바로 건너지 않아요</p>`);
   if(k==="museum")return townSpot("🏛️","국립중앙박물관",`<p>우리나라와 세계의 옛 물건(유물)을 모아 둔 큰 박물관이에요. 한국사에서 배운 빗살무늬 토기, 금관 같은 유물을 직접 볼 수 있어요.</p><p class="muted">🧭 이촌역에서 지하 통로로 갈 수 있어요. 박물관에서는 뛰지 않고, 유물을 만지지 않아요.</p>`);
   if(k==="hpark")return townSpot("🌊","이촌한강공원",`<p>한강 옆 넓은 공원이에요. 산책하고 자전거를 타요.</p><p class="muted">🛡️ 물가에는 혼자 가지 않아요. 자전거 길에서는 오른쪽으로, 자전거가 오면 비켜요.</p>`);
   if(k==="station")return townSpot("🚉","이촌역",`<p>4호선과 경의중앙선이 서는 역이에요.</p><p class="muted">🛡️ 노란 선 뒤에서 기다리기 · 내리는 사람 먼저 · 길을 잃으면 역무원에게 “도와주세요” 말하기</p>`);if(k==="fire"||k==="police")return safeView(k);if(k==="school")return schoolView();if(k==="mall")return mallView();if(k==="home"){H3MODE="house";return houseView()}if(k==="market")return market();if(k==="pet")return petShop();if(k==="lib")return kwDict();if(k==="church")return churchVisit();if(k==="park")return frParkVisit();if(k==="beauty")return makeupView("town");if(k==="play")return playground();if(k==="wed")return weddingHall();if(k==="rest")return restaurant();if(k==="fhouse")return friendHouse();if(k==="acad")return academy()}
