@@ -778,7 +778,7 @@ function pmEvents(){const P=pmInit(),t=today();
   if(t>=PMDATES.grad&&!P.ev.grad){P.ev.grad=1;save();const[a]=pmTop(),dr=pmDream();setTimeout(()=>popup(`<div class="bigem">🎓</div><h2>초등학교 졸업을 축하해요!</h2><p>6년 동안 정말 수고했어요, Victoria.<br>지금 Victoria는 <b>${PMTITLE[a]}</b>!<br>장래 희망: ${dr[0]}</p><p class="muted">3월 2일, 중학교 입학과 함께 새 단계가 열려요.</p>`),900)}
   else if(t>=PMDATES.mid&&!P.ev.mid){P.ev.mid=1;save();setTimeout(()=>popup(`<div class="bigem">🏫</div><h2>중학생이 된 걸 축하해요!</h2><p>오늘부터 <b>중학교 1학년 1학기</b>예요.<br>새 친구에게 먼저 “안녕, 나는 ○○야!” 하고 인사해 볼까?</p>`),900)}}
 
-const VQVER="Victoria Quest v10.25";
+const VQVER="Victoria Quest v10.26";
 async function vqUpdCheck(){if(location.protocol==="file:"||document.querySelector(".updbar"))return;try{const t=await fetch("./index.html?u="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/const VQVER="(Victoria Quest v[\d.]+)"/);if(m&&m[1]!==VQVER){const b=document.createElement("button");b.type="button";b.className="updbar";b.textContent="🔄 새 버전이 나왔어요! 눌러서 업데이트 (진도는 그대로)";b.onclick=async()=>{b.textContent="업데이트 중…";try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};document.body.appendChild(b)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)vqUpdCheck()});setTimeout(vqUpdCheck,2500);
 /* ===== 엄마 알림(ntfy 푸시): 하루 한 번 자동 보고 + 감사 일기·소원은 쓸 때마다 ===== */
@@ -1892,7 +1892,7 @@ function buildHouse(){const H=S.house,sc=new THREE.Scene(),R=2;// 방 하나 4�
   const pets=[];let pi=0,gi=0;S.pets.forEach(p=>{const rep=REPTILE.includes(p.k),k=rep?gi++:pi++;const x=rep?.9+k*1.4:.9+(k%3)*1.15,z=rep?3.1:-3.2+Math.floor(k/3)*1.4;
     if(S.inv[p.k+"_0"]&&!rep){const hs=petHouse(["#FFF3E0","#E3F6FF","#F1E8FF","#E8FFF1"][k%4]);hs.position.set(x,.07,z-.05);hs.scale.setScalar(.85);sc.add(hs)}
     const m=petModel(p.k);m.position.set(x,.07,z+(rep?0:.6));m.rotation.y=-.3;m.scale.setScalar(1.3*petGrow(p)[2]/1.25);m.userData.ph=k;m.name="pet_"+S.pets.indexOf(p);sc.add(m);pets.push(m)});
-  frInit();[["sora",-1.0,2.9,"#FFD54A","#1E1A22","소라"],["doyun",3.0,4.9,"#9ED8FF","#2B2233","줄리앙"]].forEach(([k,x,z,c,hr,nm])=>{if(frLv(k)<1)return;const m=chibi({dress:c,top:"#FFFFFF",hair:hr,tails:false,ribbon:"#FF9A3D",shoe:"#FFFFFF"});m.name="friend_"+k;{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign(nm,"#6B4FD8"),depthTest:false}));sp.scale.set(.9,.23,1);sp.position.set(0,1.75,0);m.add(sp)}m.position.set(x,.07,z);m.rotation.y=-.6;sc.add(m)});
+  frInit();[["sora",.5,3.7,"#FFD54A","#1E1A22","소라"],["doyun",3.0,4.9,"#9ED8FF","#2B2233","줄리앙"]].forEach(([k,x,z,c,hr,nm])=>{if(frLv(k)<1)return;const m=tfMesh(k,true);m.name="friend_"+k;m.position.set(x,.07,z);sc.add(m)});
   {const hn=hanaMesh();hn.position.set(-.6,.07,2.7);hn.scale.setScalar(1.05);sc.add(hn)}
   gardenBuild(sc);const mbx=musicBoxModel();mbx.position.set(-1.8,.5,1.7);sc.add(mbx);
   return{sc,vic,baby,pets,clouds,mbx}}
@@ -2363,7 +2363,7 @@ function buildTown(){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight
   const clouds=[];for(let i=0;i<4;i++){const c=grp(sph(.8,"#FFFFFF"),at(sph(.6,"#FFFFFF"),.8,-.1,0));c.position.set(-12+i*7,8,-10+i*3);sc.add(c);clouds.push(c)}
   const vic=joyMesh();vic.position.set(-5.6,.07,.5);vic.scale.setScalar(1.1);sc.add(vic);
   {const hn=hanaMesh("hana");hn.position.set(-6.9,.07,-.2);hn.scale.setScalar(1.05);sc.add(hn)}
-  sc.userData.tfs=Object.keys(TOWNF).map(k=>{const g=tfMesh(k);sc.add(g);return g});
+  sc.userData.tfs=Object.keys(TOWNF).map(k=>{const g=tfMesh(k);sc.add(g);return g});window.VQTFS=sc.userData.tfs;
   const mbx=new THREE.Group();return{sc,vic,baby:null,pets:[],clouds,mbx,town:B}}
 const VERSES=[["요한복음 3:16", "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라"], ["시편 23:1", "여호와는 나의 목자시니 내가 부족함이 없으리로다"], ["빌립보서 4:13", "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라"], ["고린도후서 4:16", "그러므로 우리가 낙심하지 아니하노니 겉 사람은 후패하나 우리의 속은 날로 새롭도다"], ["데살로니가전서 5:16-18", "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라"], ["잠언 3:5", "너는 마음을 다하여 여호와를 의뢰하고 네 명철을 의지하지 말라"], ["여호수아 1:9", "내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라"], ["마태복음 5:14", "너희는 세상의 빛이라 산 위에 있는 동네가 숨기우지 못할 것이요"], ["고린도전서 13:4", "사랑은 오래 참고 사랑은 온유하며 투기하는 자가 되지 아니하며 사랑은 자랑하지 아니하며 교만하지 아니하며"], ["시편 119:105", "주의 말씀은 내 발에 등이요 내 길에 빛이니이다"], ["이사야 41:10", "두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와주리라 참으로 나의 의로운 오른손으로 너를 붙들리라"], ["마태복음 6:33", "너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"], ["시편 139:14", "내가 주께 감사하옴은 나를 지으심이 신묘막측하심이라 주의 행사가 기이함을 내 영혼이 잘 아나이다"], ["잠언 22:6", "마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라"], ["요한일서 4:19", "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라"], ["창세기 1:1", "태초에 하나님이 천지를 창조하시니라"], ["시편 8:3", "주의 손가락으로 만드신 주의 하늘과 주의 베풀어 두신 달과 별들을 내가 보오니"], ["시편 19:1", "하늘이 하나님의 영광을 선포하고 궁창이 그 손으로 하신 일을 나타내는도다"]];
 function verseToday(){const d=new Date(),k=Math.floor(d.getTime()/864e5);return VERSES[k%VERSES.length]}
@@ -2807,12 +2807,33 @@ function hanaMenu(o,say){try{hanaTalk(o,say)}catch(e){}const H=hanaInit();setTim
 /* ===== v10.22 마을을 걸어 다니는 친구들 · 인사하기 · 우리 집 홈파티 ===== */
 const TOWNF={sora:[-9.2,-6.6,.9],sian:[-2.4,-.2,.95],doyun:[.6,3.6,-.05],yujin:[5.4,8.6,.9]};
 const TFIMG={sora:["sr_a.webp","sr_hand.webp",600/900,600/900],doyun:["jl_a.webp","jl_hand.webp",352/900,398/900],yujin:["yj_a.webp","yj_a.webp",414/900,414/900],sian:["sn_a.webp","sn_a.webp",600/900,600/900]};
-function tfMesh(k){const w=FRN[k],g=new THREE.Group();g.name="tf_"+k;
+function tfMesh(k,still){const w=FRN[k],g=new THREE.Group();g.name="tf_"+k;
   if(TFIMG[k]){const I=TFIMG[k],H=1.85,ld=src=>new Promise(r=>{const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.encoding=THREE.LinearEncoding;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;r(t)};im.onerror=()=>r(null);im.src=src}),mat=new THREE.SpriteMaterial({transparent:true,alphaTest:.1,depthWrite:true}),sp=new THREE.Sprite(mat);sp.center.set(.5,0);sp.scale.set(H*I[2],H,1);sp.visible=false;g.add(sp);const T={};const use=i=>(T[i]||(T[i]=ld(I[i]))).then(t=>{if(t){mat.map=t;mat.needsUpdate=true;sp.scale.set(H*I[2+i],H,1);sp.visible=true}});use(0);
     const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign(nmOf(k),"#E8457A"),depthTest:false}));tag.scale.set(.75,.19,1);tag.position.set(0,H+.2,0);g.add(tag);
     const sh=new THREE.Mesh(new THREE.CircleGeometry(.3,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.13,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
-    const R=TOWNF[k],spd=.12+Math.random()*.08;let stop=0,lt=null,tt=Math.random()*40;g.userData.stop=()=>{stop=4;use(1)};
-    g.userData.tick=t=>{const dt=lt===null?0:Math.min(.1,t-lt);lt=t;if(stop>0){stop-=dt;sp.position.y=Math.abs(Math.sin(t*6))*.12;if(stop<=0){sp.position.y=0;use(0)}return}tt+=dt;const u=(Math.sin(tt*spd)+1)/2;g.position.set(R[0]+(R[1]-R[0])*u,.07,R[2]);sp.position.y=Math.abs(Math.sin(tt*5))*.04};g.userData.tick(0);return g}const c=document.createElement("canvas");c.width=256;c.height=256;const x=c.getContext("2d");x.fillStyle=w[2];x.beginPath();x.arc(128,128,118,0,7);x.fill();x.lineWidth=10;x.strokeStyle="#fff";x.stroke();x.font="150px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(w[1],128,140);
+    const R=TOWNF[k]||[0,0,0];let stop=0,lt=null,tt=Math.random()*40,dest=R[0]+Math.random()*(R[1]-R[0]),run=false,rest=Math.random()*2,act=null,fx=[];g.userData.stop=()=>{stop=4;use(1)};
+    const emo=(e,dx)=>{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d");x.font="72px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(e,48,52);const h=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));h.scale.set(.42,.42,1);h.position.set(dx,H*.8,0);h.userData.a=0;g.add(h);fx.push(h)};
+    /* 🤗 안아 주기 · 📣 응원하기: 조이 곁으로 다가와 몸을 기울이고, 하트·별이 떠올라요 */
+    g.userData.act=(type,vp)=>{if(still||act)return;stop=0;act={type,t:0,from:g.position.clone(),to:new THREE.Vector3(vp.x+(g.position.x<vp.x?-.15:.15),.07,vp.z+.5),side:g.position.x<vp.x?1:-1,n:0};use(type==="cheer"?1:0);
+      if(type==="cheer"){const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign("힘내! 할 수 있어!","#E8457A"),depthTest:false}));sg.scale.set(1.5,.38,1);sg.position.set(0,H+.62,0);g.add(sg);act.sign=sg}};
+    g.userData.tick=t=>{const dt=lt===null?0:Math.min(.1,t-lt);lt=t;
+      for(let q=fx.length-1;q>=0;q--){const h=fx[q];h.userData.a+=dt;h.position.y+=dt*.55;h.material.opacity=Math.max(0,1-h.userData.a/1.6);if(h.userData.a>1.6){g.remove(h);fx.splice(q,1)}}
+      if(still){sp.scale.y=H*(1+Math.sin(t*1.6)*.008);return}
+      if(act){act.t+=dt;const A=act;
+        if(A.t<.7){const u=A.t/.7,e=u*u*(3-2*u);g.position.lerpVectors(A.from,A.to,e);sp.position.y=Math.abs(Math.sin(A.t*14))*.07;mat.rotation=Math.sin(A.t*14)*.05}
+        else if(A.t<3.1){g.position.copy(A.to);if(A.type==="hug"){mat.rotation=-A.side*.13*Math.min(1,(A.t-.7)*4);sp.position.y=Math.sin((A.t-.7)*3)*.015;if(A.t-.7>A.n*.35){A.n++;emo(["💗","💕","💖"][A.n%3],(Math.random()-.5)*.5+A.side*.25)}}
+          else{mat.rotation=Math.sin(A.t*9)*.06;sp.position.y=Math.abs(Math.sin((A.t-.7)*5.2))*.32;if(A.t-.7>A.n*.4){A.n++;emo(["⭐","✨","👏"][A.n%3],(Math.random()-.5)*.9)}}}
+        else if(A.t<3.9){const u=(A.t-3.1)/.8,e=u*u*(3-2*u);g.position.lerpVectors(A.to,A.from,e);mat.rotation=Math.sin(A.t*14)*.05;sp.position.y=Math.abs(Math.sin(A.t*14))*.06;if(A.sign){g.remove(A.sign);A.sign=null}}
+        else{g.position.copy(A.from);mat.rotation=0;sp.position.y=0;use(0);act=null;rest=1.5}
+        return}
+      if(stop>0){stop-=dt;mat.rotation*=.8;sp.position.y=Math.abs(Math.sin(t*6))*.12;if(stop<=0){sp.position.y=0;use(0)}return}
+      tt+=dt;
+      if(rest>0){rest-=dt;mat.rotation*=.85;sp.position.y*=.8;sp.scale.y=H*(1+Math.sin(t*1.6)*.008);if(rest<=0){dest=R[0]+Math.random()*(R[1]-R[0]);run=Math.random()<.25;tt=0}return}
+      const p=g.position,d=dest-p.x,v=run?1.25:.5,f=run?11:7.5,ease=Math.min(1,tt*2.5,Math.abs(d)*3+.25);
+      if(Math.abs(d)<.03){rest=1.6+Math.random()*3;return}
+      p.x+=Math.sign(d)*Math.min(Math.abs(d),v*ease*dt);p.z=R[2];
+      sp.position.y=Math.abs(Math.sin(tt*f))*(run?.11:.05)*ease;mat.rotation=(Math.sin(tt*f)*(run?.07:.04)-Math.sign(d)*(run?.07:.02))*ease};
+    if(!still){g.position.set(dest,.07,R[2]);g.userData.tick(0)}return g}const c=document.createElement("canvas");c.width=256;c.height=256;const x=c.getContext("2d");x.fillStyle=w[2];x.beginPath();x.arc(128,128,118,0,7);x.fill();x.lineWidth=10;x.strokeStyle="#fff";x.stroke();x.font="150px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(w[1],128,140);
   const t=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.1}));sp.center.set(.5,0);sp.scale.set(1.05,1.05,1);sp.position.y=.25;g.add(sp);
   const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:vrSign(nmOf(k),"#E8457A"),depthTest:false}));tag.scale.set(.75,.19,1);tag.position.set(0,1.55,0);g.add(tag);
   const sh=new THREE.Mesh(new THREE.CircleGeometry(.3,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.13,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);
@@ -2824,8 +2845,12 @@ const TFHI=[["길에서 친구를 만났어요.",[["“안녕! 어디 가?” �
  ["친구가 “어제 본 영화 얘기해 줄까?” 하고 말해요.",[["“응! 어떤 영화야?” 하고 눈을 보며 듣는다","good","친구 마음: 😄 잘 들어 주니까 신나게 말하게 돼!"],["듣는 척하며 딴 곳을 본다","ok","친구는 내가 듣는지 금방 알아요. 눈을 보고 들어 줘요."],["“재미없어. 내 얘기 들어 봐.” 하고 말을 끊는다","bad","친구 마음: 😞 내 얘기는 듣기 싫은가 봐… 차례를 기다려 줘요."]]],
  ["이제 집에 갈 시간이에요.",[["“오늘 만나서 반가웠어! 내일 또 보자!”","good","친구 마음: 😊 나도! 내일이 기다려져."],["말없이 돌아선다","ok","헤어질 때 인사하면 다음에 더 반갑게 만나요."],["“너랑 노는 거 이제 지겨워.”","bad","친구 마음: 😢 상처받았어요. 헤어질 때는 고운 말로 인사해요."]]]];
 function tfHello(k){const f=frInit(),nm=nmOf(k),q=TFHI[Math.floor(Math.random()*TFHI.length)];talkRun({title:"👋 "+nm+"와 인사하기",who:frWho(k),back:toTown,steps:[{em:"👋",t:q[0],o:q[1]}],done:()=>{const first=firstToday("tfhi_"+k);if(first){f.love[k]=(f.love[k]||0)+1;addXP(2)}save();endCard("인사 성공!","👋",`<h3>${esc(nm)}와 반갑게 인사했어요</h3><p>${first?`💗 우정 +1 (지금 ${f.love[k]})`:"오늘은 이미 인사했어요. 내일 또 만나요!"}</p><p class="muted">${(f.love[k]||0)>=3?"이제 우리 집에 초대할 수 있어요! 🏠":`우정이 3이 되면 집에 초대할 수 있어요 (${3-(f.love[k]||0)} 더)`}</p>`,["🎉 홈파티 준비하기",()=>partyPick(k)])}})}
+function tfAct(k,type,g){const f=frInit(),nm=nmOf(k);let sc=g;while(sc&&sc.parent)sc=sc.parent;const v=sc&&sc.getObjectByName("vic");if(!g||!v||!g.userData.act)return toast("마을에서 친구를 눌러 봐요!");
+  if(type==="hug"&&(f.love[k]||0)<2)return toast(`${nm}: “아직은 조금 쑥스러워. 우리 인사부터 더 하자!” (안아 주기는 우정 2부터)`);
+  g.userData.act(type,v.position);const first=firstToday("tf"+type+"_"+k);if(first){f.love[k]=(f.love[k]||0)+1;save()}
+  toast(type==="hug"?`${nm}: “응, 좋아!” 🤗 꼭 안아 줬어요${first?" · 우정 +1":""}<br><small>안기 전에는 먼저 물어봐요. 싫다고 하면 하이파이브도 좋아요!</small>`:`📣 ${nm}에게 “힘내! 넌 할 수 있어!”${first?" · 우정 +1":""}<br><small>응원하는 말은 친구에게 큰 힘이 돼요.</small>`);try{qgFanfare()}catch(e){}}
 function tfMenu(k,say,o){let g=o;while(g&&!(g.userData&&g.userData.stop))g=g.parent;if(g)g.userData.stop();const f=frInit(),w=frWho(k),nm=nmOf(k),lv=f.love[k]||0;try{say(`${nm}: 안녕, Victoria! 👋`,2200)}catch(e){}
-  setTimeout(()=>vqMenu(w[1],esc(nm),`<p class="muted">${w[3]} · 💗 우정 ${lv}</p>`,[["👋 인사하기",()=>tfHello(k)],[lv>=3?"🏠 우리 집에 초대하기 (홈파티)":`🔒 집 초대는 우정 3부터 (${3-lv} 더)`,()=>lv>=3?partyPick(k):toast("인사를 더 나누고 친해지면 초대할 수 있어요!")]]),700)}
+  setTimeout(()=>vqMenu(w[1],esc(nm),`<p class="muted">${w[3]} · 💗 우정 ${lv}</p>`,[["👋 인사하기",()=>tfHello(k)],["🤗 “안아 줘도 돼?” 묻고 안아 주기",()=>tfAct(k,"hug",g)],["📣 “힘내!” 응원해 주기",()=>tfAct(k,"cheer",g)],[lv>=3?"🏠 우리 집에 초대하기 (홈파티)":`🔒 집 초대는 우정 3부터 (${3-lv} 더)`,()=>lv>=3?partyPick(k):toast("인사를 더 나누고 친해지면 초대할 수 있어요!")]]),700)}
 function partyOK(k){return k==="hana"||(frInit().love[k]||0)>=3}
 function partyPick(pre){const f=frInit(),C=["hana",...Object.keys(TOWNF)],sel=new Set(["hana"]);if(pre&&partyOK(pre))sel.add(pre);
   const draw=()=>{app.innerHTML=hdr("🎉 홈파티 준비")+`<div class="card"><h3>누구를 초대할까? (3명까지)</h3><p class="muted">우정 3 이상인 친구를 초대할 수 있어요. 마을에서 인사하면 우정이 자라요.</p><div class="frgrid">${C.map(k=>{const w=FRN[k],ok=partyOK(k);return `<button type="button" class="frc pfr" data-f="${k}" ${ok?"":"disabled"} style="${sel.has(k)?"outline:4px solid #2E9E62":""};opacity:${ok?1:.45}"><span class="fri" style="background:${w[2]}">${w[1]}</span><b>${esc(nmOf(k))}</b><small>${k==="hana"?hanaLv():ok?"💗 "+f.love[k]:"🔒 우정 "+(f.love[k]||0)+"/3"}</small></button>`}).join("")}</div><button class="big" type="button" id="pgo" ${sel.size?"":"disabled"}>💌 ${sel.size}명 초대하기</button></div>`;
